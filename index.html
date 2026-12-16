@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>تدبير مصاريف السيارة</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2711%27%20fill%3D%27%23D6316C%27/%3E%3Cg%20transform%3D%27translate%289%209%29%20scale%281.25%29%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M5%2011l1.7-4.6A2%202%200%200%201%208.6%205h6.8a2%202%200%200%201%201.9%201.4L19%2011%27/%3E%3Crect%20x%3D%273%27%20y%3D%2711%27%20width%3D%2718%27%20height%3D%277%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M6%2018v2M18%2018v2M3.5%209.5H5M19%209.5h1.5M10%2015h4%27/%3E%3Cpath%20d%3D%27M6.5%2014.5h.01M17.5%2014.5h.01%27%20stroke-width%3D%272.8%27/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23D6316C%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23B02458%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22url%28%23g%29%22/%3E%3Csvg%20x%3D%22106.0%22%20y%3D%22106.0%22%20width%3D%22300%22%20height%3D%22300%22%20color%3D%22%23fff%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2013l2-6a2%202%200%200%201%201.9-1.4h10.2A2%202%200%200%201%2019%207l2%206v4a1%201%200%200%201-1%201h-1.5a1%201%200%200%201-1-1v-1h-11v1a1%201%200%200%201-1%201H4a1%201%200%200%201-1-1z%22/%3E%3Cpath%20d%3D%22M3%2013h18%22/%3E%3Ccircle%20cx%3D%227.5%22%20cy%3D%2215%22%20r%3D%22.6%22/%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%2215%22%20r%3D%22.6%22/%3E%3C/svg%3E%3C/svg%3E">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
 <meta name="application-name" content="مدبر مصاريف السيارة">
 <meta name="googlebot" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
@@ -246,7 +246,7 @@ body.dark-mode .toast{background:#2E2E2E;color:#fff;border:1px solid #444;box-sh
 body.dark-mode .st-title{color:var(--dark-muted);}
 body.dark-mode .st-switch{background:#4A4A4A;}
 .sy{display:flex;flex-direction:column;gap:20px;padding:4px 0 32px}
-.screen.sy{padding-inline:16px}
+.screen.sy{padding-inline:16px;flex:1 0 auto;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 .sy-head{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;background:var(--cream-2);border:1.5px solid var(--line);box-shadow:0 8px 24px rgba(43,33,24,.06)}
 .sy-badge{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--rose),var(--rose-dark));box-shadow:0 8px 18px var(--rose-glow)}
 .sy-badge svg{width:28px;height:28px}
@@ -1078,15 +1078,23 @@ async function renderAppSettings(){
 
     <div class="st-section" style="--i:3">
       <div class="sy-group">
+        <button class="sy-row" id="settingsXlsBtn" type="button" aria-expanded="false" aria-controls="syXlsFold">
+          <span class="sy-ic">${I('<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 10h18M3 15h18M9 4v16"/>')}</span>
+          <span class="sy-txt"><b>تحميل البيانات</b><small>تصدير بيانات السيارة أو استيرادها (إكسيل)</small></span>${icChev}
+        </button>
+        <div class="sy-fold" id="syXlsFold"><div><div class="sy-form"><div class="sy-actions">
+          <button type="button" class="sy-cancel" id="setXlsExport">تصدير البيانات</button>
+          <button type="button" class="sy-cancel" id="setXlsImport">استيراد البيانات</button>
+        </div></div></div></div>
         <button class="sy-row" id="settingsDataBtn" type="button" aria-expanded="false" aria-controls="syDataFold">
           <span class="sy-ic">${icBackup}</span>
-          <span class="sy-txt"><b>تحميل البيانات</b><small>تصدير البيانات أو استيرادها</small></span>${icChev}
+          <span class="sy-txt"><b>تحميل نسخة احتياطية</b><small>تصدير نسخة أو استيرادها</small></span>${icChev}
         </button>
         <div class="sy-fold" id="syDataFold"><div>
           <div class="sy-form">
             <div class="sy-actions">
-              <button type="button" class="sy-cancel" id="setExport">تصدير البيانات</button>
-              <button type="button" class="sy-cancel" id="setImport">استيراد البيانات</button>
+              <button type="button" class="sy-cancel" id="setExport">تصدير نسخة</button>
+              <button type="button" class="sy-cancel" id="setImport">استيراد نسخة</button>
             </div>
           </div>
         </div></div>
@@ -1097,9 +1105,41 @@ async function renderAppSettings(){
         </button>
       </div>
     </div>
+
+    <div class="st-section" style="--i:4">
+      <div class="sy-group">
+        <button class="sy-row" id="settingsResetBtn" type="button" aria-expanded="false">
+          <span class="sy-ic">${I('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>')}</span>
+          <span class="sy-txt"><b>إعادة الضبط</b><small>حذف عمليات مصاريف السيارة</small></span>${icChev}
+        </button>
+        <div class="sy-fold" id="syResetFold"><div>
+          <form class="sy-form" id="syResetForm" autocomplete="off">
+            <label for="syResetPin">كلمة المرور (القن السري)</label>
+            <input class="sy-in" id="syResetPin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+            <div class="sy-msg" id="syResetMsg" aria-live="polite">تبقى السيارات وإعداداتها.</div>
+            <div class="sy-actions"><button type="submit" class="sy-save sy-go">إعادة الضبط</button></div>
+          </form>
+        </div></div>
+      </div>
+    </div>
   </div>`;
 
   mountSettingsBar();
+  const fold2 = (btn,id)=>{ const b=document.getElementById(btn); b.onclick=()=>b.setAttribute('aria-expanded', String(document.getElementById(id).classList.toggle('open'))); };
+  fold2('settingsXlsBtn','syXlsFold'); fold2('settingsResetBtn','syResetFold');
+  document.getElementById('setXlsExport').onclick = ()=> window.__carXls.save();
+  document.getElementById('setXlsImport').onclick = ()=> window.__carXls.pick();
+  document.getElementById('syResetForm').onsubmit = async e=>{
+    e.preventDefault();
+    const pin=document.getElementById('syResetPin'), out=document.getElementById('syResetMsg');
+    if(pin.value.trim() !== readCreds().pin){ out.textContent='كلمة المرور غير صحيحة.'; return; }
+    if(!confirm('سيتم حذف جميع عمليات مصاريف السيارة نهائياً. هل تريد المتابعة؟')) return;
+    let D=null; try{ D=JSON.parse(await storageGet(APP_CFG.dataKey,false)); }catch(err){}
+    if(!D){ out.textContent='لا توجد بيانات محفوظة.'; return; }
+    ['fuel','rep','pl','acc'].forEach(k=>D[k]=[]);
+    await storageSet(APP_CFG.dataKey, JSON.stringify(D), false);
+    pin.value=''; out.textContent=''; showToast('تمت إعادة الضبط');
+  };
   const dataBtn = document.getElementById('settingsDataBtn');
   dataBtn.onclick = ()=>{ const open = document.getElementById('syDataFold').classList.toggle('open'); dataBtn.setAttribute('aria-expanded', String(open)); };
   document.getElementById('setExport').onclick = async ()=>{
@@ -1485,11 +1525,10 @@ async function renderCar(){
     $('main').innerHTML='<div style="'+box+'"><h2 style="font-size:15px;margin:0 0 10px">الإعدادات</h2>'
       +'<button class="go" id="newCar" style="--ac:var(--rose);margin-top:8px">إضافة سيارة</button>'
       +'<button class="go" id="remSet" style="--ac:var(--rose);margin-top:16px">إعدادات التذكيرات</button>'
-      +'<button class="go" id="dataBtn" style="--ac:var(--rose);margin-top:16px">تحميل البيانات</button></div>'
+      +'</div>'
       +(D.cars.length?'<div style="'+box+';margin-top:12px">'+carRows()+'</div>':'');
     $('newCar').onclick=()=>openCarForm();
     $('remSet').onclick=openReminders;
-    $('dataBtn').onclick=openDataSheet;
     sh.querySelectorAll('[data-car]').forEach(x=>x.onclick=()=>openCard(+x.dataset.car));
   }
   /* ===== تحميل البيانات: تصدير/استيراد ملف إكسيل (أربع أوراق: الوقود، الإصلاح، مختلفة، الإكسسوارات) ===== */
@@ -1636,12 +1675,7 @@ async function renderCar(){
     inp.onchange=()=>{ const f=inp.files&&inp.files[0]; inp.remove(); if(f) importXlsx(f); };
     document.body.appendChild(inp); inp.click();
   }
-  function openDataSheet(){
-    remember(()=>openDataSheet());
-    const sheet=openPanel('<h3>تحميل البيانات</h3><p style="font-size:12.5px;color:var(--muted);line-height:1.9;margin:4px 0 12px">ملف إكسيل باسم نوع السيارة وترقيمها، يضم أربع أوراق: الوقود، الإصلاح، مختلفة، الإكسسوارات، بالأعمدة: العداد، التاريخ، المبلغ، العملية. الاستيراد يضيف العمليات الجديدة فقط ويتجاوز المكررة.</p><button class="go" id="xpEx" style="--ac:var(--rose)">تصدير إلى إكسيل</button><button class="go" id="xpIm" style="--ac:var(--rose);margin-top:10px">استيراد من إكسيل</button>');
-    sheet.querySelector('#xpEx').onclick=exportXlsx;
-    sheet.querySelector('#xpIm').onclick=pickXlsx;
-  }
+  window.__carXls={save:exportXlsx,pick:pickXlsx};
   let remFrom='main';
   function openReminders(){
     if(st.view!=='rem'){ remFrom=st.view; window.__navLayer(); }
