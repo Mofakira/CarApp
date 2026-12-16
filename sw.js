@@ -1,5 +1,5 @@
 /* عامل الخدمة: يخزّن واجهة التطبيق ليعمل دون اتصال، ولا يتدخل إلا في ملفاته هو. بيانات المستخدم لا تمرّ عبره. */
-const CACHE = 'car-pwa-v1';
+const CACHE = 'car-pwa-v2';
 const SCOPE = self.registration.scope;               // مثال: https://name.github.io/repo/
 const FILES = ['index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png',
                'icon-maskable-512.png', 'apple-touch-icon.png'];
