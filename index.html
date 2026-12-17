@@ -1287,6 +1287,8 @@ h4{margin:16px 2px 4px;font:800 14px 'Cairo'}
 .sheet label{font-size:12.5px;color:var(--muted);font-weight:700;display:block;margin:10px 0 6px}
 .sheet input.f,.sheet select.f{box-sizing:border-box;height:44px;width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:500 14px 'Tajawal'}
 .amt{width:100%;border:0;background:none;color:var(--ink);text-align:center;font:800 38px 'Cairo';outline:none}
+.sheet input:not([type=checkbox]),.sheet select,.sheet textarea,.rm input.f{direction:rtl!important;text-align:right!important;text-align-last:right}
+.sheet input::-webkit-date-and-time-value{text-align:right}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 4px;border-radius:20px;font:700 12.5px 'Tajawal';cursor:pointer;text-align:center;white-space:nowrap}
@@ -1322,8 +1324,8 @@ async function renderCar(){
   $('root').classList.toggle('dark', document.body.classList.contains('dark-mode'));
 
   const MN=['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
-  const PK={tax:{n:'الضريبة السنوية',i:'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.3em;height:1.3em;display:inline-block;vertical-align:-.28em;transform:none"><path fill="#3B82F6" d="M4 2h11a2 2 0 012 2v18l-2.500-1.500L12 22l-2.500-1.500L7 22l-2.500-1.500L2 22V4a2 2 0 012-2z"/><path stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M5.500 7h8M5.500 11h8M5.500 15h4"/><circle cx="17" cy="16" r="6" fill="#F59E0B" stroke="#fff" stroke-width="1.2"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M14.300 16.200l1.900 1.900 3.500-3.800"/></svg>'},ct:{n:'الفحص التقني',i:'🔍'},vid:{n:'الفيدونج',i:'<svg viewBox="-4.5 1 23 22.5" aria-hidden="true" style="width:1.35em;height:1.35em;display:inline-block;vertical-align:-.25em;transform:none"><g transform="translate(7 0) scale(1.35 1) translate(-7 0)"><path fill="#F59E0B" d="M4 6h4l4 4v11a1.5 1.5 0 01-1.500 1.500h-7A1.500 1.500 0 012 21V8a2 2 0 012-2z"/><path fill="#64748B" d="M3.500 2h4v4h-4z"/></g><path fill="#fff" d="M7 12.500c1.600 2 2.400 3.200 2.400 4.300a2.400 2.400 0 01-4.800 0c0-1.100.8-2.300 2.400-4.300z"/></svg>'},ins:{n:'التأمين',i:'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.3em;height:1.3em;display:inline-block;vertical-align:-.28em;transform:none"><path fill="#16A34A" d="M12 1.500l9 3.500v6.500c0 5.500-3.800 9.400-9 11-5.200-1.600-9-5.500-9-11V5z"/><path fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" d="M12 5l5.800 2.300v4.300c0 3.500-2.3 6.100-5.800 7.400-3.500-1.300-5.800-3.900-5.800-7.400V7.300z"/></svg>'},liq:{n:'السوائل',i:'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.2em;height:1.2em;display:inline-block;vertical-align:-.25em;transform:none"><path fill="#3B82F6" d="M8 2c3.500 4.600 5.500 7.700 5.500 10.500a5.500 5.500 0 01-11 0C2.500 9.700 4.500 6.600 8 2z"/><path fill="#14B8A6" d="M17 10c2.800 3.700 4.500 6.200 4.500 8.400a4.500 4.500 0 01-9 0c0-2.200 1.700-4.700 4.500-8.400z"/><path fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" d="M5 13a3 3 0 002.500 3"/></svg>'},tyr:{n:'الإطارات',i:'🛞'}};
-  const DK=Object.keys(PK).filter(k=>k!=='liq'&&k!=='tyr'), LQ=['سائل التبريد','سائل مضاد التبلور','سائل منظف الزجاج'];
+  const PK={tax:{n:'الضريبة السنوية',i:'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.3em;height:1.3em;display:inline-block;vertical-align:-.28em;transform:none"><path fill="#3B82F6" d="M4 2h11a2 2 0 012 2v18l-2.500-1.500L12 22l-2.500-1.500L7 22l-2.500-1.500L2 22V4a2 2 0 012-2z"/><path stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M5.500 7h8M5.500 11h8M5.500 15h4"/><circle cx="17" cy="16" r="6" fill="#F59E0B" stroke="#fff" stroke-width="1.2"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M14.300 16.200l1.900 1.900 3.500-3.800"/></svg>'},ct:{n:'الفحص التقني',i:'🔍'},vid:{n:'الفيدونج',i:'<svg viewBox="-4.5 1 23 22.5" aria-hidden="true" style="width:1.35em;height:1.35em;display:inline-block;vertical-align:-.25em;transform:none"><g transform="translate(7 0) scale(1.35 1) translate(-7 0)"><path fill="#F59E0B" d="M4 6h4l4 4v11a1.5 1.5 0 01-1.500 1.500h-7A1.500 1.500 0 012 21V8a2 2 0 012-2z"/><path fill="#64748B" d="M3.500 2h4v4h-4z"/></g><path fill="#fff" d="M7 12.500c1.600 2 2.400 3.200 2.400 4.300a2.400 2.400 0 01-4.800 0c0-1.100.8-2.300 2.400-4.300z"/></svg>'},ins:{n:'التأمين',i:'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.3em;height:1.3em;display:inline-block;vertical-align:-.28em;transform:none"><path fill="#16A34A" d="M12 1.500l9 3.500v6.500c0 5.500-3.800 9.400-9 11-5.200-1.600-9-5.500-9-11V5z"/><path fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" d="M12 5l5.800 2.300v4.300c0 3.500-2.3 6.100-5.800 7.400-3.500-1.300-5.800-3.900-5.800-7.400V7.300z"/></svg>'},liq:{n:'السوائل',i:'<svg viewBox="0 0 24 24" aria-hidden="true" style="width:1.2em;height:1.2em;display:inline-block;vertical-align:-.25em;transform:none"><path fill="#3B82F6" d="M8 2c3.500 4.600 5.500 7.700 5.500 10.500a5.500 5.500 0 01-11 0C2.500 9.700 4.500 6.600 8 2z"/><path fill="#14B8A6" d="M17 10c2.800 3.700 4.500 6.200 4.500 8.400a4.500 4.500 0 01-9 0c0-2.200 1.700-4.700 4.500-8.400z"/><path fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" d="M5 13a3 3 0 002.500 3"/></svg>'},tyr:{n:'الإطارات',i:'🛞'},aut:{n:'الطريق السيار',i:'🛣️'},jaw:{n:'جواز',i:'💳'}};
+  const DK=Object.keys(PK).filter(k=>!['liq','tyr','aut','jaw'].includes(k)), LQ=['سائل التبريد','سائل مضاد التبلور','سائل منظف الزجاج'];
   const RC={eng:['المحرك','⚙️'],brk:['الفرامل','🛑'],tyr:['الإطارات','⚫'],elc:['الكهرباء','🔋'],bdy:['الهيكل','🚗'],oth:['أخرى','🔧']};
   const TABS=[['fuel','الوقود','#E8833A'],['rep','الإصلاح','#3B82C4'],['per','مختلفة','#8B5CF6'],['acc','أكسسوارات','#14A38B']];
   const AC={fuel:'#E8833A',rep:'#3B82C4',per:'#8B5CF6',acc:'#14A38B'};
@@ -1379,11 +1381,16 @@ async function renderCar(){
   const st={tab:'fuel',p:'a',view:'main'}; let armed=null;
 
   const inP=d=>st.p==='a'?d<=ymd(now):+d.slice(0,4)===selY&&(st.p==='y'||+d.slice(5,7)-1===selM);
-  const sum=a=>a.filter(x=>inP(x.d)).reduce((s,x)=>s+(+x.a||0),0);
+  const sum=a=>a.filter(x=>inP(x.d)&&!x.jw).reduce((s,x)=>s+(+x.a||0),0);
   const curKm=()=>Math.max(0,...mine('fuel').map(x=>x.odo||0),...mine('rep').map(x=>x.odo||0),...mine('pl').map(x=>x.km||0));
 
+  const jawBal=()=>Math.round(mine('pl').reduce((s,x)=>s+(x.k==='jaw'?(+x.a||0)+(+x.adj||0):x.jw?-(+x.a||0):0),0)*100)/100;
+  const money=n=>(Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2}).replace(/,/g,' ');
+  const validTo=x=>{ if(x.until) return x.until; if(!x.val) return ''; const d=pd(x.d);d.setMonth(d.getMonth()+x.val);return ymd(d); };
+  const lastJaw=()=>mine('pl').filter(x=>x.k==='jaw'&&validTo(x)).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0];
+  const jawBase=e=>Math.round((jawBal()-(e?+e.a||0:0))*100)/100;
   function pstat(k){
-    if(k==='liq'||k==='tyr') return null;
+    if(['liq','tyr','aut','jaw'].includes(k)) return null;
     const last=mine('pl').filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0];
     if(!last) return null;
     const c=cfg()[k], b=pd(last.d), nd=new Date(b.getFullYear(),b.getMonth()+c.m,b.getDate());
@@ -1427,7 +1434,7 @@ async function renderCar(){
     const itm=(key,ic,nm,txt,lvl)=>'<button class="alert '+lvl+'" data-it="'+key+'"><span>'+ic+'</span><span>'+nm+': '+txt+'</span></button>';
     let itemsHtml=itm('fuel','⛽','الوقود',fdays==null?'لا توجد تعبئة مسجّلة':fT(fdays),fdays==null?'none':'ok');
     ['ct','ins','tax','vid'].map(k=>({k,ps:pstat(k)})).sort((a,b)=>(a.ps?a.ps.rank:1e9)-(b.ps?b.ps.rank:1e9)).forEach(({k,ps})=>{itemsHtml+=itm(k,PK[k].i,PK[k].n,ps?ps.txt:'غير مسجّل',ps?ps.lvl:'none');});
-    const row=(i,col,t,sub,amt,key)=>'<div class="tx"><div class="ic" style="background:'+col+'22">'+i+'</div><div class="m"><b>'+t+'</b><span>'+sub+'</span></div><div class="a">'+fmt(amt)+'</div>'+((key.startsWith('fuel:')||key.startsWith('rep:')||key.startsWith('acc:'))?'<button class="x" data-edit="'+key+'" aria-label="تعديل">✎</button>':'')+'<button class="x'+(armed===key?' arm':'')+'" data-del="'+key+'" aria-label="حذف">'+(armed===key?'تأكيد؟':'✕')+'</button></div>';
+    const row=(i,col,t,sub,amt,key)=>'<div class="tx"><div class="ic" style="background:'+col+'22">'+i+'</div><div class="m"><b>'+t+'</b><span>'+sub+'</span></div><div class="a">'+fmt(amt)+'</div>'+((key.startsWith('fuel:')||key.startsWith('rep:')||key.startsWith('acc:')||key.startsWith('pl:'))?'<button class="x" data-edit="'+key+'" aria-label="تعديل">✎</button>':'')+'<button class="x'+(armed===key?' arm':'')+'" data-del="'+key+'" aria-label="حذف">'+(armed===key?'تأكيد؟':'✕')+'</button></div>';
     let panel='';
     if(st.tab==='fuel'){
       panel=(mine('fuel').length?[...mine('fuel')].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).map(x=>row('⛽','#E8833A',(x.l?f1(x.l)+' لتر':'تعبئة')+(x.p?' · '+f2(x.p)+' د.م/ل':''),fd(x.d)+(x.odo?' · '+fmt(x.odo)+' كلم':'')+(cons[x.id]?' · '+f1(cons[x.id])+' ل/100':''),x.a,'fuel:'+x.id)).join(''):'<div class="empty">لا توجد تعبئات بعد.<br>سجّل أول تعبئة مع قراءة العداد لحساب الاستهلاك وكلفة الكيلومتر.</div>');
@@ -1437,8 +1444,9 @@ async function renderCar(){
       panel=(mine('acc').length?[...mine('acc')].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).map(x=>row('🧩','#14A38B',esc(x.n||'إكسسوار'),fd(x.d),x.a,'acc:'+x.id)).join(''):'<div class="empty">لا توجد أكسسوارات مسجّلة.<br>دوّن كل إكسسوار اشتريته (اسمه ومبلغه وتاريخه) لتحسب كلفة التجهيز الحقيقية.</div>');
     } else {
       const cards=Object.keys(PK).map(k=>{
-        const s=pstat(k), lq=(k==='liq'||k==='tyr')?mine('pl').filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0]:null, p=PK[k], C=2*Math.PI*27;
-        return '<div class="pc"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(s||k==='liq'||k==='tyr'?'var(--green)':'var(--line)')+'" stroke-width="7"/>'+((s&&s.fr<1)?'<circle cx="34" cy="34" r="27" fill="none" stroke="var(--red)" stroke-width="7" stroke-dasharray="'+((1-s.fr)*C)+' '+C+'"/>':'')+'</svg><i>'+p.i+'</i></div><b>'+p.n+'</b><span class="s '+(s?s.lvl:'none')+'">'+(s?s.txt:lq?esc(lq.nt||'مسجّل'):'غير مسجّل')+'</span><span class="l">'+(s?'آخر مرة: '+fd(s.last.d):lq?'آخر مرة: '+fd(lq.d):'')+'</span><button data-per="'+k+'">'+(s?'تم التجديد':'أضف')+'</button></div>';}).join('');
+        const s=pstat(k), lq=['liq','tyr','aut','jaw'].includes(k)?mine('pl').filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0]:null, p=PK[k], C=2*Math.PI*27;
+        if(k==='jaw'){ const b=jawBal(); return '<div class="pc"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(b<0?'var(--red)':'var(--green)')+'" stroke-width="7"/></svg><i>'+p.i+'</i></div><b>'+p.n+'</b><span class="s" style="font-size:17px'+(b<0?';color:var(--red)':'')+'"><bdi>'+money(b)+'</bdi> د.م</span><span class="l">'+(lastJaw()?'الرصيد الحالي · صالح لغاية '+fd(validTo(lastJaw())):'الرصيد الحالي')+'</span><button data-per="jaw">تعبئة</button></div>'; }
+        return '<div class="pc"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(s||['liq','tyr','aut','jaw'].includes(k)?'var(--green)':'var(--line)')+'" stroke-width="7"/>'+((s&&s.fr<1)?'<circle cx="34" cy="34" r="27" fill="none" stroke="var(--red)" stroke-width="7" stroke-dasharray="'+((1-s.fr)*C)+' '+C+'"/>':'')+'</svg><i>'+p.i+'</i></div><b>'+p.n+'</b><span class="s '+(s?s.lvl:'none')+'">'+(s?s.txt:lq?esc(lq.nt||'مسجّل'):'غير مسجّل')+'</span><span class="l">'+(s?'آخر مرة: '+fd(s.last.d):lq?'آخر مرة: '+fd(lq.d):'')+'</span><button data-per="'+k+'">'+(s?'تم التجديد':'أضف')+'</button></div>';}).join('');
       panel='<div class="pg">'+cards+'</div>'+(mine('pl').length?'<h4>سجل المصاريف المختلفة</h4>'+[...mine('pl')].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id).map(x=>row(PK[x.k].i,'#8B5CF6',PK[x.k].n,fd(x.d)+(x.km?' · '+fmt(x.km)+' كلم':'')+(x.nt?' · '+esc(x.nt):'')+(x.pol?' · بوليصة '+esc(x.pol):''),x.a,'pl:'+x.id)).join(''):'');
     }
     $('main').innerHTML= st.view==='rec' ? (
@@ -1461,7 +1469,7 @@ async function renderCar(){
       else bindWheelPress(sh,b,()=>{const ys=wheelYearList(selY);return {items:ys,index:ys.indexOf(selY),onPick:i=>{selY=ys[i];draw();}};},()=>{st.p='y';draw();});
     });
     sh.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>openSheet(b.dataset.add));
-    sh.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const p=b.dataset.edit.split(':'),item=D[p[0]].find(x=>x.id===+p[1]);if(item)openSheet(p[0],p[1],item);});
+    sh.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{const p=b.dataset.edit.split(':'),item=D[p[0]].find(x=>x.id===+p[1]);if(item)openSheet(p[0]==='pl'?'per':p[0],p[0]==='pl'?item.k:p[1],item);});
     sh.querySelectorAll('[data-per]').forEach(b=>b.onclick=()=>openSheet('per',b.dataset.per));
     sh.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{const k=b.dataset.it; if(k==='fuel') openSheet('fuel'); else openSheet('per',k);});
     sh.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
@@ -1503,7 +1511,13 @@ async function renderCar(){
       h='<h3>إكسسوار</h3><label>الإكسسوار</label><input class="f" id="fn" placeholder="مثال: كاميرا خلفية، أغطية المقاعد" value="'+(editItem?esc(editItem.n||''):'')+'"><label>المبلغ</label><input class="f" id="fa" type="number" inputmode="decimal" placeholder="0" value="'+(editItem?editItem.a:'')+'"><div class="g2"><div>'+date+'</div><div>'+km('العداد (كلم)')+'</div></div><button class="go" id="sv">حفظ الإكسسوار</button>';
     } else {
       const c=cfg()[k];
-      h='<h3>'+PK[k].i+' '+PK[k].n+'</h3>'+(k==='liq'?'<label>نوع السائل</label><select class="f" id="fn">'+LQ.map(n=>'<option>'+n+'</option>').join('')+'</select>':'')+'<div class="g2"><div><label>المبلغ</label><input class="f" id="fa" type="number" inputmode="decimal" placeholder="0"></div><div>'+date+'</div></div>'+(k==='ins'?'<label>رقم البوليصة</label><input class="f" id="fpol" dir="auto" autocomplete="off" placeholder="اختياري" value="'+esc(([...mine('pl')].filter(x=>x.k==='ins'&&x.pol).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0]||{}).pol||'').replace(/"/g,'&quot;')+'">':'')+(k==='vid'?'<div class="g2"><div>'+km('العداد عند الفيدونج')+'</div><div><label>التفاصيل</label><input class="f" id="fn" placeholder="اختياري"></div></div>':'')+(k==='liq'||k==='tyr'?km('العداد (كلم)'):'')+'<button class="go" id="sv">حفظ</button>';
+      const ev=x=>qa(editItem&&editItem[x]!=null?editItem[x]:'');
+      if(k==='aut'){
+        h='<h3>'+PK[k].i+' '+PK[k].n+'</h3><div class="g2"><div>'+date+'</div><div><label>المبلغ</label><input class="f" id="fa" type="number" inputmode="decimal" step="0.01" placeholder="0" value="'+ev('a')+'"></div></div><div class="g2"><div><label>محطة الانطلاق</label><input class="f" id="ffrom" autocomplete="off" value="'+ev('from')+'"></div><div><label>محطة الوصول</label><input class="f" id="fto" autocomplete="off" value="'+ev('to')+'"></div></div><label style="display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer;font-size:14px"><input type="checkbox" role="switch" id="fjw"'+(editItem&&editItem.jw?' checked':'')+' style="width:22px;height:22px;margin:0;accent-color:#8B5CF6"><span>الأداء بجواز</span></label><div style="font-size:12px;color:var(--muted);margin-top:8px">رصيد جواز: <bdi>'+money(jawBal()+(editItem&&editItem.jw?+editItem.a||0:0))+'</bdi> د.م</div><button class="go" id="sv">حفظ</button>';
+      } else if(k==='jaw'){
+        const lj=editItem||lastJaw();
+        h='<h3>'+PK[k].i+' '+PK[k].n+'</h3><div class="g2"><div><label>تاريخ التعبئة</label><input class="f" id="fd" type="date" value="'+(editItem?editItem.d:today)+'"></div><div><label>مبلغ التعبئة</label><input class="f" id="fa" type="number" inputmode="decimal" step="0.01" placeholder="0" value="'+ev('a')+'"></div></div><div class="g2"><div><label>صالح لغاية</label><input class="f" id="funtil" type="date" value="'+(lj?validTo(lj):'')+'"></div><div><label>'+(editItem?'الرصيد دون هذه التعبئة':'الرصيد الحالي')+'</label><input class="f" id="fbal" type="number" inputmode="decimal" step="0.01" value="'+jawBase(editItem)+'"></div></div><div style="font-size:13px;margin-top:10px">الرصيد بعد التعبئة: <b id="fsum"></b> د.م</div><button class="go" id="sv">حفظ التعبئة</button>';
+      } else h='<h3>'+PK[k].i+' '+PK[k].n+'</h3>'+(k==='liq'?'<label>نوع السائل</label><select class="f" id="fn">'+LQ.map(n=>'<option'+(editItem&&editItem.nt===n?' selected':'')+'>'+n+'</option>').join('')+'</select>':'')+'<div class="g2"><div><label>المبلغ</label><input class="f" id="fa" type="number" inputmode="decimal" placeholder="0" value="'+ev('a')+'"></div><div>'+date+'</div></div>'+(k==='ins'?'<label>رقم البوليصة</label><input class="f" id="fpol" dir="auto" autocomplete="off" placeholder="اختياري" value="'+esc((editItem||[...mine('pl')].filter(x=>x.k==='ins'&&x.pol).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0]||{}).pol||'').replace(/"/g,'&quot;')+'">':'')+(k==='vid'?'<div class="g2"><div>'+km('العداد عند الفيدونج')+'</div><div><label>التفاصيل</label><input class="f" id="fn" placeholder="اختياري" value="'+ev('nt')+'"></div></div>':'')+(['liq','tyr','ct'].includes(k)?km('العداد (كلم)'):'')+'<button class="go" id="sv">حفظ</button>';
     }
     const sheet=$('sheet'); sheet.style.setProperty('--ac',ac); sheet.innerHTML=h; $('bg').classList.add('open');
     const v=id=>{const e=sheet.querySelector('#'+id); return e?parseFloat(e.value):NaN;};
@@ -1512,18 +1526,35 @@ async function renderCar(){
       const upd=w=>{const l=v('fl'),p=v('fp'),a=v('fa'); if(w!=='a'&&l>0&&p>0) g('fa').value=f2(l*p); else if(w==='a'&&l>0&&a>0) g('fp').value=f2(a/l);};
       ['fl','fp'].forEach(i=>g(i).oninput=()=>upd('l')); g('fa').oninput=()=>upd('a');
     }
+    if(k==='jaw'&&kind==='per'){
+      const sumUp=()=>{ g('fsum').textContent=money((v('fbal')||0)+(v('fa')||0)); };
+      g('fa').oninput=sumUp; g('fbal').oninput=sumUp; sumUp();
+    }
     sheet.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{rc=b.dataset.c;sheet.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));});
     g('sv').onclick=()=>{
       const a=v('fa'), d=g('fd').value||today, o=v('fk'), id=editItem?editItem.id:Date.now();
       if(kind==='acc'&&!g('fn').value.trim()){g('fn').style.borderColor='var(--red)';g('fn').focus();return;}
-      if((kind!=='per'||k==='liq'||k==='tyr')&&!(a>=0)){g('fa').style.color='var(--red)';g('fa').focus();return;}
+      if((kind!=='per'||['liq','tyr','aut','jaw'].includes(k))&&!(a>=0)){g('fa').style.color='var(--red)';g('fa').focus();return;}
       if(kind==='fuel'){const l=v('fl'),p=v('fp'),item={id,d,a,l:l>0?l:0,p:a===0?0:p>0?p:(l>0?a/l:0),odo:o>0?o:0,car:editItem?editItem.car:D.cur};if(editItem)D.fuel=D.fuel.map(x=>x.id===id?item:x);else D.fuel.push(item);}
       else if(kind==='rep'){const item={id,d,c:rc,a,odo:o>0?o:0,nt:g('fn').value.trim(),car:editItem?editItem.car:D.cur};if(editItem)D.rep=D.rep.map(x=>x.id===id?item:x);else D.rep.push(item);}
       else if(kind==='acc'){const item={id,d,a,n:g('fn').value.trim(),odo:o>0?o:0,car:editItem?editItem.car:D.cur};if(editItem)D.acc=D.acc.map(x=>x.id===id?item:x);else D.acc.push(item);}
-      else{
-        D.pl.push({id,d,k,a:a>0?a:0,km:o>0?o:0,nt:g('fn')?g('fn').value.trim():'',car:D.cur,...(k==='ins'?{pol:g('fpol').value.trim()}:{})});
+      else {
+        const car=editItem?editItem.car:D.cur;
+        const put=it=>{ if(editItem) D.pl=D.pl.map(x=>x.id===id?it:x); else D.pl.push(it); };
+      if(k==='aut'){
+        const from=g('ffrom').value.trim(), to=g('fto').value.trim(), jw=g('fjw').checked;
+        for(const i of ['ffrom','fto']) if(!g(i).value.trim()){g(i).style.borderColor='var(--red)';g(i).focus();return;}
+        put({id,d,k,a,km:0,from,to,jw,nt:from+' ← '+to+(jw?' (بجواز)':''),car});
       }
-      persist(); $('bg').classList.remove('open'); draw(); showToast(editItem?'تم تعديل المعطيات':'تم الحفظ');
+      else if(k==='jaw'){
+        const until=g('funtil').value, bal=v('fbal'), adj=Math.round(((editItem?+editItem.adj||0:0)+(isFinite(bal)?bal-jawBase(editItem):0))*100)/100;
+        put({id,d,k,a,km:0,until,adj,nt:[until?'صالح لغاية '+until:'',adj?'تسوية '+adj:''].filter(Boolean).join(' · '),car});
+      }
+      else{
+        put({id,d,k,a:a>0?a:0,km:o>0?o:0,nt:g('fn')?g('fn').value.trim():'',car,...(k==='ins'?{pol:g('fpol').value.trim()}:{})});
+      }
+      }
+      persist(); $('bg').classList.remove('open'); draw(); showToast(k==='aut'&&g('fjw').checked&&jawBal()<0?'تم الحفظ، لكن رصيد جواز غير كافٍ':editItem?'تم تعديل المعطيات':'تم الحفظ');
     };
   }
   function openCarSettings(){
@@ -1672,7 +1703,7 @@ async function renderCar(){
       let item;
       if(k==='fuel'){ const m=op.match(/(\d+(?:[.,]\d+)?)\s*لتر/), l=m?parseFloat(m[1].replace(',','.')):0; item={d,a,l,p:l>0?a/l:0,odo:o}; }
       else if(k==='rep'){ let c='oth',nt=op; for(const kk of Object.keys(RC)){ if(op.indexOf(RC[kk][0])===0){ c=kk; nt=op.slice(RC[kk][0].length).replace(/^\s*[-–:]\s*/,''); break; } } item={d,c,a,odo:o,nt}; }
-      else if(k==='per'){ let kk=null,nt=''; for(const x of Object.keys(PK)){ if(op.indexOf(PK[x].n)===0){ kk=x; nt=op.slice(PK[x].n.length).replace(/^\s*[-–:]\s*/,''); break; } } if(!kk){ res.bad++; return; } item={d,k:kk,a,km:o,nt}; }
+      else if(k==='per'){ let kk=null,nt=''; for(const x of Object.keys(PK)){ if(op.indexOf(PK[x].n)===0){ kk=x; nt=op.slice(PK[x].n.length).replace(/^\s*[-–:]\s*/,''); break; } } if(!kk){ res.bad++; return; } item={d,k:kk,a,km:o,nt}; if(kk==='aut'){ item.jw=nt.indexOf('(بجواز)')>-1; const ft=nt.replace(' (بجواز)','').split(' ← '); item.from=ft[0]||''; item.to=ft[1]||''; } if(kk==='jaw'){ item.val=+((nt.match(/صلاحية (\d+)/)||[])[1]||0); item.until=(nt.match(/صالح لغاية (\d{4}-\d{2}-\d{2})/)||[])[1]||''; item.adj=+((nt.match(/تسوية (-?[\d.]+)/)||[])[1]||0); } }
       else { if(!op){ res.bad++; return; } item={d,a,n:op,odo:o}; }
       const rowForKey=[o||'',d,a,k==='fuel'?(item.l>0?'تعبئة '+(+(+item.l).toFixed(2))+' لتر':'تعبئة وقود'):k==='rep'?(RC[item.c][0]+(item.nt?' - '+item.nt:'')):k==='per'?(PK[item.k].n+(item.nt?' - '+item.nt:'')):item.n];
       const seen=seenFor(cid), key=keyOf(rowForKey); if(seen.has(key)){ res.dup++; return; } seen.add(key);
@@ -1869,14 +1900,14 @@ async function renderFuelStats(sheet){
       ?'<div style="display:flex;direction:ltr;align-items:flex-start"><div data-scroll style="flex:1;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y"><svg class="fchart" viewBox="0 0 '+(PR)+' 186" style="display:block;width:'+(PR/322*100)+'%;max-width:none">'+grid+line+bars+lab+'</svg></div><svg class="fchart" viewBox="322 0 38 186" style="display:block;width:'+(38/360*100)+'%;flex:none">'+axis+'</svg></div>'
       :'<svg class="fchart" viewBox="0 0 '+W+' 186">'+grid+axis+line+bars+lab+'</svg>';
     const tA=ms.reduce((t,x)=>t+x.v.a,0), tL=ms.reduce((t,x)=>t+x.v.l,0), act=ms.filter(x=>x.v.n>0).length;
-    const yl='<button class="chip" data-yl style="font:800 16px Cairo;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none">'+(fuelStatsAll?'الكل':Y)+'</button>';
-    const nav=fuelStatsAll?'<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;direction:rtl"><button class="chip" data-sl="1" aria-label="السنوات السابقة">→</button>'+yl+'<button class="chip" data-sl="-1" aria-label="السنوات اللاحقة">←</button></div>'
+    const yl='<span class="chip" data-yl style="font:800 16px Cairo">'+(fuelStatsAll?'الكل':Y)+'</span>';
+    const ylw='<span style="display:inline-flex;align-items:center;gap:4px">'+yl+'<button type="button" data-yt aria-label="التبديل بين السنة والكل" style="background:none;border:0;padding:8px 6px;cursor:pointer;color:var(--muted);display:inline-grid;place-items:center"><svg width="14" height="20" viewBox="0 0 14 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v16M3 6l4-4 4 4M3 14l4 4 4-4"/></svg></button></span>';
+    const nav=fuelStatsAll?'<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;direction:rtl"><button class="chip" data-sl="1" aria-label="السنوات السابقة">→</button>'+ylw+'<button class="chip" data-sl="-1" aria-label="السنوات اللاحقة">←</button></div>'
       :'<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;direction:rtl">'
       +'<button class="chip" data-fy="-1" style="'+(Y>minY?'':'opacity:.35;pointer-events:none')+'">→ '+(Y-1)+'</button>'
-      +yl
+      +ylw
       +'<button class="chip" data-fy="1" style="'+(Y<maxY?'':'opacity:.35;pointer-events:none')+'">'+(Y+1)+' ←</button></div>';
     h+='<div class="seg" style="--ac:#E8833A;margin-top:10px"><button data-fm="a" class="'+(fuelStatsMode==='a'?'on':'')+'">المبلغ (د.م)</button><button data-fm="l" class="'+(fuelStatsMode==='l'?'on':'')+'">الكمية (لتر)</button></div>'+nav+svg+
-      '<div style="text-align:center;font-size:11px;color:var(--muted)">'+'اضغط مطولاً على '+(fuelStatsAll?'«الكل» لعرض السنة':'السنة لعرض الكل')+'</div>'+
       '<div class="tiles"><div class="tile"><b>'+(fuelStatsMode==='a'?fmt(tA):f1(tL))+'</b><span>'+(fuelStatsMode==='a'?'المجموع (د.م)':'المجموع (لتر)')+'</span></div><div class="tile"><b>'+(act?(fuelStatsMode==='a'?fmt(tA/act):f1(tL/act)):'—')+'</b><span>'+(fuelStatsAll?'المتوسط السنوي':'المتوسط الشهري')+'</span></div><div class="tile"><b>'+ms.reduce((t,x)=>t+x.v.n,0)+'</b><span>عدد التعبئات</span></div></div>';
   }
   const old=sheet.querySelector('[data-scroll]'), pos=old?old.scrollLeft:0;
@@ -1890,13 +1921,8 @@ async function renderFuelStats(sheet){
     arrows.forEach(b=>b.onclick=()=>sc.scrollBy({left:+b.dataset.sl*sc.clientWidth*.6,behavior:'smooth'}));
     sc.onscroll=sync; sync();
   }
-  const yb=sheet.querySelector('[data-yl]');
-  if(yb){
-    let t=null; const stop=()=>{clearTimeout(t);};
-    yb.addEventListener('contextmenu',e=>e.preventDefault());
-    yb.addEventListener('pointerdown',()=>{stop(); t=setTimeout(()=>{ fuelStatsAll=!fuelStatsAll; try{navigator.vibrate&&navigator.vibrate(15);}catch(e){} renderFuelStats(sheet); },450);});
-    ['pointerup','pointercancel','pointerleave'].forEach(n=>yb.addEventListener(n,stop));
-  }
+  const yt=sheet.querySelector('[data-yt]');
+  if(yt) yt.onclick=()=>{ fuelStatsAll=!fuelStatsAll; renderFuelStats(sheet); };
   sheet.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{ fuelStatsMode=b.dataset.fm; renderFuelStats(sheet); });
   sheet.querySelectorAll('[data-fy]').forEach(b=>b.onclick=()=>{ fuelStatsYear+=+b.dataset.fy; renderFuelStats(sheet); });
 }
