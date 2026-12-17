@@ -1280,7 +1280,7 @@ h4{margin:16px 2px 4px;font:800 14px 'Cairo'}
 .pc .l{display:block;font-size:11px;color:var(--muted);margin-top:2px;min-height:15px}
 .pc button{margin-top:8px;width:100%;border:0;border-radius:12px;padding:8px;background:var(--cream);color:var(--ink);font:800 12.5px 'Tajawal';cursor:pointer}
 .ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}.none{color:var(--muted)}
-.cv{position:relative;height:196px;margin-top:12px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cv{position:relative;height:252px;margin-top:12px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .cv .pc{position:absolute;top:6px;left:50%;width:178px;margin-left:-89px;transform-origin:50% 170%;transition:transform .38s cubic-bezier(.2,.8,.2,1),opacity .3s;will-change:transform;direction:rtl;cursor:default}
 .cvd{display:flex;justify-content:center;gap:5px;margin-top:2px}
 .cvd i{width:6px;height:6px;border-radius:99px;background:var(--line);transition:width .25s,background .25s}
@@ -1443,13 +1443,16 @@ async function renderCar(){
     const dated=[...mine('fuel'),...mine('rep'),...mine('pl')].filter(x=>inP(x.d)&&(x.odo||x.km)).map(x=>x.odo||x.km);
     const sp2=dated.length>1?Math.max(...dated)-Math.min(...dated):0, cpk=sp2>0&&T>0?T/sp2:null, ck=curKm();
     const fl=[...mine('fuel')].sort((x,y)=>y.d.localeCompare(x.d)||y.id-x.id)[0], fdays=fl?Math.max(0,Math.round((t0-pd(fl.d))/864e5)):null;
+    const fw=mine('fuel').filter(x=>x.odo>0).sort((a,b)=>a.odo-b.odo), fn=fw.length;
+    const fDist=fn>1?fw[fn-1].odo-fw[fn-2].odo:0, fCons=fDist>0&&fw[fn-2].l>0?100*fw[fn-2].l/fDist:null;
+    const totDist=fn>1?fw[fn-1].odo-fw[0].odo:0;
     const fT=d=>d===0?'اليوم':d===1?'قبل يوم':d===2?'قبل يومين':d<=10?'قبل '+d+' أيام':'قبل '+d+' يوماً';
     const row=(i,col,t,sub,amt,key)=>'<div class="tx"><div class="ic" style="background:'+col+'22">'+i+'</div><div class="m"><b>'+t+'</b><span>'+sub+'</span></div><div class="a">'+fmt(amt)+'</div>'+((key.startsWith('fuel:')||key.startsWith('rep:')||key.startsWith('acc:')||key.startsWith('pl:'))?'<button class="x" data-edit="'+key+'" aria-label="تعديل">✎</button>':'')+'<button class="x'+(armed===key?' arm':'')+'" data-del="'+key+'" aria-label="حذف">'+(armed===key?'تأكيد؟':'✕')+'</button></div>';
     const mkCard=k=>{
         const s=pstat(k), lq=['liq','tyr','aut','jaw'].includes(k)?mine('pl').filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0]:null, p=PK[k], C=2*Math.PI*27;
         if(k==='jaw'){ const b=jawBal(); return '<div class="pc" data-card="'+k+'" tabindex="0"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(b<0?'var(--red)':'var(--green)')+'" stroke-width="7"/></svg><i>'+p.i+'</i></div><b>'+p.n+'</b><span class="s" style="font-size:17px'+(b<0?';color:var(--red)':'')+'"><bdi>'+money(b)+'</bdi> د.م</span><span class="l">'+(lastJaw()?'الرصيد الحالي · صالح لغاية '+fd(validTo(lastJaw())):'الرصيد الحالي')+'</span><button data-per="jaw">تعبئة</button></div>'; }
         return '<div class="pc" data-card="'+k+'" tabindex="0"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(s||['liq','tyr','aut','jaw'].includes(k)?'var(--green)':'var(--line)')+'" stroke-width="7"/>'+((s&&s.fr<1)?'<circle cx="34" cy="34" r="27" fill="none" stroke="var(--red)" stroke-width="7" stroke-dasharray="'+((1-s.fr)*C)+' '+C+'"/>':'')+'</svg><i>'+p.i+'</i></div><b>'+p.n+'</b><span class="s '+(s?s.lvl:'none')+'">'+(s?s.txt:lq?esc(lq.nt||'مسجّل'):'غير مسجّل')+'</span><span class="l">'+(s?'آخر مرة: '+fd(s.last.d):lq?'آخر مرة: '+fd(lq.d):'')+'</span><button data-per="'+k+'">'+(s?'تم التجديد':'أضف')+'</button></div>';};
-    const cvFuel='<div class="pc" data-fc="fuel" tabindex="0"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(fl?'var(--green)':'var(--line)')+'" stroke-width="7"/></svg><i>⛽</i></div><b>الوقود</b><span class="s '+(fdays==null?'none':'ok')+'">'+(fdays==null?'لا توجد تعبئة مسجّلة':fT(fdays))+'</span><span class="l">'+(fl?'آخر مرة: '+fd(fl.d)+(avg?' · '+f1(avg)+' ل/100':''):'')+'</span><button data-it="fuel">تعبئة</button></div>';
+    const cvFuel='<div class="pc" data-fc="fuel" tabindex="0"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(fl?'var(--green)':'var(--line)')+'" stroke-width="7"/></svg><i>⛽</i></div><b>الوقود</b><span class="s '+(fdays==null?'none':'ok')+'">'+(fdays==null?'لا توجد تعبئة مسجّلة':fT(fdays))+'</span><span class="l">'+(fl?'آخر مرة: '+fd(fl.d):'')+'</span><span class="l">'+(fl?'المبلغ: <bdi>'+money(+fl.a||0)+'</bdi> د.م · الكمية: '+(fl.l?f1(fl.l)+' ل':'—'):'')+'</span><span class="l">'+(fl?'المسافة: '+(fDist>0?fmt(fDist)+' كلم':'—')+' · النسبة: '+(fCons?f1(fCons)+' ل/100':'—'):'')+'</span><button data-it="fuel">تعبئة</button></div>';
     const cvList=[cvFuel,...CARD_ORDER.map(mkCard)].map((h,i)=>h.replace(/<button[^>]*>.*?<\/button>/g,'').replace(/ (data-card|data-fc)="[^"]*"| tabindex="0"/g,'').replace('<div class="pc"','<div class="pc" data-i="'+i+'" data-k="'+(i===0?'fuel':CARD_ORDER[i-1])+'"'));
     if(cvIdx>=cvList.length) cvIdx=0;
     const itemsHtml='<div class="cv" id="cv" dir="ltr">'+cvList.join('')+'</div><div class="cvd">'+cvList.map((_,i)=>'<i data-d="'+i+'"></i>').join('')+'</div>';
@@ -1472,7 +1475,7 @@ async function renderCar(){
       '<div class="dial"><div class="dtop">'+plateBtn()+'<div class="pt"><button data-p="a" class="'+(st.p==='a'?'on':'')+'">الكل</button><button data-p="m" class="'+(st.p==='m'?'on':'')+'">'+MN[selM]+'</button><button data-p="y" class="'+(st.p==='y'?'on':'')+'">'+selY+'</button></div></div>'+
       '<div class="gauge"><svg viewBox="0 0 200 112"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="var(--line)" stroke-width="16"/>'+arcs+'</svg><div class="mid"><b>'+fmt(T)+'</b><span>درهم</span></div></div>'+
       '<div class="leg"><span><i class="dot" style="background:#E8833A"></i>وقود <b>'+fmt(tf)+'</b></span><span><i class="dot" style="background:#3B82C4"></i>إصلاح <b>'+fmt(tr)+'</b></span><span><i class="dot" style="background:#8B5CF6"></i>مختلفة <b>'+fmt(tp)+'</b></span><span><i class="dot" style="background:#14A38B"></i>أكسسوارات <b>'+fmt(ta)+'</b></span></div>'+
-      '<div class="tiles"><div class="tile"><b>'+(avg?f1(avg):'—')+'</b><span>ل/100 كلم</span></div><div class="tile"><b>'+(cpk?f2(cpk):'—')+'</b><span>د.م/كلم</span></div><div class="tile"><b>'+(od.length?fmt(ck):'—')+'</b><span>العداد (كلم)</span></div></div>'+
+      '<div class="tiles"><div class="tile"><b>'+fmt(T)+'</b><span>المصاريف (د.م)</span></div><div class="tile"><b>'+(totDist>0?fmt(totDist):'—')+'</b><span>المسافة (كلم)</span></div><div class="tile"><b>'+(od.length?fmt(ck):'—')+'</b><span>العداد (كلم)</span></div></div>'+
       itemsHtml+'</div>'
     );
     sh.querySelectorAll('[data-newcar]').forEach(b=>b.onclick=()=>openCarForm());
@@ -1951,6 +1954,9 @@ async function renderFuelStats(sheet){
   const by={}; D.fuel.forEach(x=>{ if(!x.d)return; const k=x.d.slice(0,7); const o=by[k]||(by[k]={a:0,l:0,n:0}); o.a+=x.a||0; o.l+=x.l||0; o.n++; });
   const keys=Object.keys(by).sort();
   const isF=fuelStatsCard==='fuel', card=statCards.find(c=>c[0]===fuelStatsCard)||['fuel','الوقود','⛽'];
+  const xw=isF?D.fuel.filter(x=>x.odo>0).sort((a,b)=>a.odo-b.odo):[], xn=xw.length, xd=xn>1?xw[xn-1].odo-xw[xn-2].odo:0;
+  const xv=xd>0?(fuelStatsMode==='a'?(+xw[xn-2].a||0)/xd:(xw[xn-2].l>0?100*xw[xn-2].l/xd:null)):null;
+  const xTile=isF?'<div class="tile"><b>'+(xv?(Math.round(xv*100)/100).toFixed(2):'—')+'</b><span>'+(fuelStatsMode==='a'?'د.م/كلم':'ل/100 كلم')+'</span></div>':'';
   const q=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
   let h='<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3 style="margin:0"><button type="button" data-card-sel aria-label="تغيير البطاقة: اضغط أو اضغط مطولاً واسحب" style="background:none;border:0;padding:6px 0;cursor:pointer;color:inherit;font:inherit;display:inline-flex;align-items:center;gap:6px">'+card[2]+' إحصائيات '+card[1]+' <span aria-hidden="true" style="color:var(--muted)">↕</span></button></h3>'
     +(cars.length?'<select class="chip" dir="ltr" data-car-sel aria-label="اختيار السيارة" style="font:800 14px Cairo;max-width:100%">'+cars.map(c=>'<option dir="ltr" value="'+q(c.id)+'"'+(c.id===fuelStatsCar?' selected':'')+'>'+q('\u200E'+c.num+'\u200E | '+c.let+'\u200E | '+c.reg+'\u200E')+'</option>').join('')+'</select>':'')+'</div>';
@@ -2003,7 +2009,7 @@ async function renderFuelStats(sheet){
       +ylw
       +'<button class="chip" data-fy="1" style="'+(Y<maxY?'':'opacity:.35;pointer-events:none')+'">'+(Y+1)+' ←</button></div>';
     h+='<div class="seg" style="--ac:#E8833A;margin-top:10px"><button data-fm="a" class="'+(fuelStatsMode==='a'?'on':'')+'">المبلغ (د.م)</button><button data-fm="l" class="'+(fuelStatsMode==='l'?'on':'')+'">'+(isF?'الكمية (لتر)':'عدد العمليات')+'</button></div>'+nav+svg+
-      '<div class="tiles"><div class="tile"><b>'+(fuelStatsMode==='a'?fmt(tA):isF?f1(tL):fmt(tL))+'</b><span>'+(fuelStatsMode==='a'?'المجموع (د.م)':(isF?'المجموع (لتر)':'مجموع العمليات'))+'</span></div><div class="tile"><b>'+(act?(fuelStatsMode==='a'?fmt(tA/act):f1(tL/act)):'—')+'</b><span>'+(fuelStatsAll?'المتوسط السنوي':'المتوسط الشهري')+'</span></div><div class="tile"><b>'+ms.reduce((t,x)=>t+x.v.n,0)+'</b><span>'+(isF?'عدد التعبئات':'عدد العمليات')+'</span></div></div>'+(fuelStatsCard==='jaw'?'<div class="info"><span>مجموع العبور المؤدى بجواز</span><b><bdi>'+fmt(D.trips||0)+'</bdi> د.م</b></div>':'');
+      '<div class="tiles"'+(isF?' style="grid-template-columns:repeat(4,1fr)"':'')+'><div class="tile"><b>'+(fuelStatsMode==='a'?fmt(tA):isF?f1(tL):fmt(tL))+'</b><span>'+(fuelStatsMode==='a'?'المجموع (د.م)':(isF?'المجموع (لتر)':'مجموع العمليات'))+'</span></div><div class="tile"><b>'+(act?(fuelStatsMode==='a'?fmt(tA/act):f1(tL/act)):'—')+'</b><span>'+(fuelStatsAll?'المتوسط السنوي':'المتوسط الشهري')+'</span></div><div class="tile"><b>'+ms.reduce((t,x)=>t+x.v.n,0)+'</b><span>'+(isF?'عدد التعبئات':'عدد العمليات')+'</span></div>'+xTile+'</div>'+(fuelStatsCard==='jaw'?'<div class="info"><span>مجموع العبور المؤدى بجواز</span><b><bdi>'+fmt(D.trips||0)+'</bdi> د.م</b></div>':'');
   }
   const old=sheet.querySelector('[data-scroll]'), pos=old?old.scrollLeft:0;
   sheet.innerHTML=h;
