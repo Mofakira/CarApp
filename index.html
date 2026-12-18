@@ -1312,6 +1312,9 @@ button:focus-visible,input:focus-visible{outline:3px solid rgba(214,49,108,.45);
 .info{display:flex;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px dashed var(--line);font-size:13.5px}
 .info span{color:var(--muted)}.info b{text-align:end;overflow-wrap:anywhere}
 .err{color:var(--red);font-size:12.5px;font-weight:700;margin-top:8px;min-height:16px}
+.cv .pc{overflow:hidden}
+.sheet input[data-date],.rm input.f[data-date]{direction:ltr!important;text-align:right!important}
+.cv .pc .s,.cv .pc .l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 `;
 /* معطيات تعبئات الوقود المستوردة من ملف voiture.xlsx: [العداد، المبلغ، اللترات، التاريخ] */
 const CAR_FUEL_SEED=[[103124,100.0,12.22,"2020-08-31"],[103240,100.0,12.22,"2020-09-15"],[103556,100.0,12.22,"2020-09-30"],[103801,100.0,12.37,"2020-10-14"],[104071,100.0,12.23,"2020-10-24"],[104305,100.0,12.23,"2020-11-05"],[104534,100.0,12.23,"2020-11-26"],[104720,100.0,11.83,"2020-12-09"],[104982,100.0,11.78,"2020-12-20"],[105200,100.0,11.58,"2020-12-30"],[105417,100.0,11.4,"2021-01-10"],[105616,100.0,11.38,"2021-01-19"],[105826,100.0,11.14,"2021-02-06"],[105936,100.0,11.19,"2021-02-13"],[106238,100.0,11.04,"2021-02-27"],[106468,100.0,10.83,"2021-03-13"],[106660,100.0,10.75,"2021-03-24"],[106868,100.0,11.1,"2021-04-03"],[107073,100.0,11.24,"2021-04-20"],[107290,100.0,11.11,"2021-05-07"],[107503,100.0,11.04,"2021-05-28"],[107736,100.0,11.04,"2021-06-11"],[107951,100.0,11.04,"2021-06-24"],[108170,100.0,10.7,"2021-07-06"],[108392,100.0,10.81,"2021-07-15"],[108638,100.0,10.84,"2021-07-26"],[108848,100.0,10.67,"2021-08-13"],[109102,100.0,10.81,"2021-09-06"],[109323,150.0,15.78,"2021-09-19"],[109420,100.0,10.46,"2021-09-20"],[109715,100.0,10.52,"2021-10-02"],[110184,100.0,10.24,"2021-10-18"],[110390,100.0,9.93,"2021-10-29"],[110577,100.0,9.86,"2021-11-10"],[110780,100.0,9.95,"2021-11-20"],[110973,100.0,9.95,"2021-12-04"],[111158,100.0,10.09,"2021-12-11"],[111355,100.0,10.11,"2021-12-21"],[111485,100.0,10.11,"2021-12-30"],[111552,100.0,10.19,"2022-01-01"],[111992,100.0,9.69,"2022-01-21"],[112161,100.0,9.71,"2022-02-02"],[112353,100.0,9.14,"2022-02-15"],[112522,100.0,9.16,"2022-02-22"],[112691,200.0,18.33,"2022-03-02"],[112800,200.0,17.92,"2022-03-09"],[112894,100.0,8.96,"2022-03-16"],[113077,100.0,7.68,"2022-03-28"],[113183,100.0,6.94,"2022-04-05"],[113526,200.0,14.22,"2022-04-09"],[113890,200.0,14.3,"2022-04-23"],[113980,100.0,6.94,"2022-05-09"],[114175,100.0,6.81,"2022-05-25"],[114324,200.0,14.23,"2022-06-04"],[114669,200.0,12.73,"2022-06-22"],[115007,200.0,12.68,"2022-07-21"],[115250,100.0,6.67,"2022-08-13"],[115478,100.0,7.11,"2022-08-30"],[115631,100.0,6.64,"2022-09-08"],[115700,300.0,20.0,"2022-09-15"],[116037,300.0,20.06,"2022-09-21"],[116400,300.0,19.48,"2022-09-24"],[117153,350.0,25.02,"2022-10-14"],[117618,100.0,6.12,"2022-11-13"],[118026,100.0,6.78,"2022-12-04"],[118155,100.0,6.78,"2022-12-15"],[118256,200.0,12.78,"2022-12-19"],[118529,100.0,7.05,"2023-01-06"],[118686,100.0,7.11,"2023-01-12"],[118832,100.0,7.21,"2023-01-21"],[118960,100.0,7.28,"2023-01-30"],[119232,100.0,7.31,"2023-02-12"],[119383,100.0,7.74,"2023-02-19"],[119523,100.0,7.65,"2023-03-01"],[119674,100.0,7.84,"2023-03-10"],[119820,100.0,7.86,"2023-03-19"],[119988,100.0,7.84,"2023-03-30"],[120082,300.0,24.95,"2023-04-04"],[120500,100.0,8.28,"2023-04-23"],[120804,100.0,8.24,"2023-05-09"],[120957,200.0,17.32,"2023-05-19"],[121226,200.0,17.17,"2023-06-06"],[121607,200.0,17.1,"2023-07-01"],[122121,100.0,8.51,"2023-07-24"],[122318,200.0,16.91,"2023-08-01"],[122639,200.0,14.91,"2023-08-20"],[122934,100.0,7.3,"2023-09-08"],[123075,200.0,14.6,"2023-09-21"],[123157,300.0,21.92,"2023-09-30"],[123722,100.0,7.07,"2023-11-05"],[123966,100.0,7.02,"2023-11-22"],[124114,100.0,7.17,"2023-12-04"],[124250,100.0,7.44,"2023-12-16"],[124361,100.0,7.45,"2023-12-25"],[124517,100.0,7.47,"2023-12-30"],[124637,100.0,7.49,"2024-01-08"],[124765,100.0,7.65,"2024-01-18"],[124916,100.0,7.65,"2024-01-31"],[125062,100.0,7.65,"2024-02-08"],[125217,100.0,7.65,"2024-02-21"],[125354,100.0,7.65,"2024-03-01"],[125492,100.0,7.65,"2024-03-07"],[125630,100.0,7.66,"2024-03-15"],[125776,180.0,13.78,"2024-03-26"],[126023,100.0,7.65,"2024-04-15"],[126054,100.0,7.61,"2024-04-17"],[126297,100.0,7.61,"2024-04-27"],[126508,300.0,23.27,"2024-05-03"],[126955,300.0,24.01,"2024-06-02"],[127267,300.0,24.31,"2024-06-29"],[127616,300.0,23.68,"2024-07-28"],[127716,300.0,23.68,"2024-08-10"],[128134,400.0,33.15,"2024-09-01"],[128737,100.0,8.01,"2024-09-01"],[129120,300.0,24.83,"2024-09-08"],[129648,200.0,16.7,"2024-09-10"],[130156,300.0,25.92,"2024-10-01"],[130657,300.0,26.39,"2024-11-12"],[131044,100.0,8.78,"2024-12-22"],[131233,50.0,4.39,"2025-01-06"],[131291,200.0,17.57,"2025-01-10"],[131612,200.0,17.06,"2025-02-02"],[131882,200.0,17.17,"2025-02-22"],[132160,200.0,17.1,"2025-03-14"],[132461,200.0,18.1,"2025-03-30"],[132770,100.0,9.22,"2025-04-19"],[132967,200.0,18.45,"2025-05-01"],[133258,300.0,28.44,"2025-05-24"],[133697,380.0,35.62,"2025-06-22"],[134303,400.0,35.46,"2025-08-16"],[135120,200.0,18.55,"2025-10-19"],[135435,300.0,27.91,"2025-11-09"],[135558,200.0,18.1,"2025-11-22"],[136179,100.0,9.91,"2026-01-02"],[136377,200.0,19.9,"2026-01-17"],[136682,400.0,38.46,"2026-02-06"],[136933,150.0,14.08,"2026-02-27"],[137355,400.0,27.35,"2026-04-14"],[137790,400.0,27.35,"2026-04-17"],[137985,300.0,20.55,"2026-05-23"],[138080,200.0,14.21,"2026-06-14"],[138180,300.0,23.62,"2026-07-08"],[138383,300.0,22.38,"2026-07-31"],[139285,300.0,20.11,"2026-08-24"],[139938,400.0,26.56,"2026-09-15"],[140370,400.0,24.67,"2026-10-14"],[140590,300.0,18.56,"2026-10-31"],[141071,300.0,19.61,"2026-12-02"]];
@@ -1345,6 +1348,21 @@ async function renderCar(){
   const fmt=n=>Math.round(n).toLocaleString('en-US').replace(/,/g,' ');
   const f1=n=>(Math.round(n*10)/10).toFixed(1), f2=n=>(Math.round(n*100)/100).toFixed(2);
   const clamp=x=>Math.max(0,Math.min(1,x));
+  /* إدخال التاريخ: يوم/شهر/سنة مع إضافة "/" تلقائياً؛ القيمة المخزنة تبقى yyyy-mm-dd */
+  const d2s=iso=>/^\d{4}-\d{2}-\d{2}/.test(iso||'')?iso.slice(8,10)+'/'+iso.slice(5,7)+'/'+iso.slice(0,4):'';
+  const s2d=t=>{ const m=String(t||'').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); return m?(ymdOk(+m[3],+m[2],+m[1])||''):''; };
+  const DT_ATTR='type="text" inputmode="numeric" maxlength="10" dir="ltr" autocomplete="off" placeholder="يوم/شهر/سنة" data-date="1"';
+  const bindDates=root=>root.querySelectorAll('[data-date]').forEach(el=>{
+    el.addEventListener('input',e=>{
+      const del=e.inputType&&e.inputType.indexOf('delete')===0;
+      const dg=el.value.replace(/\D/g,'').slice(0,8); let o=dg.slice(0,2);
+      if(dg.length>2) o+='/'+dg.slice(2,4); if(dg.length>4) o+='/'+dg.slice(4,8);
+      if(!del&&(dg.length===2||dg.length===4)) o+='/';
+      if(o!==el.value) el.value=o;
+      el.style.borderColor='';
+    });
+    el.addEventListener('blur',()=>{ if(el.value.trim()&&!s2d(el.value)) el.style.borderColor='var(--red)'; });
+  });
 
   let D={fuel:[],rep:[],pl:[],acc:[],cfg:{tax:{m:12},ct:{m:12},vid:{m:12,km:10000},ins:{m:12},lic:{m:120},crt:{m:120}}};
   try{const raw=await storageGet('car:data',false); if(raw){const j=JSON.parse(raw); D=Object.assign(D,j); D.cfg=Object.assign({tax:{m:12},ct:{m:12},vid:{m:12,km:10000},ins:{m:12},lic:{m:120},crt:{m:120}},j.cfg||{});}}catch(e){}
@@ -1373,8 +1391,11 @@ async function renderCar(){
   const linkOrphans=()=>{ if(!D.cars.length) return false; let ch=false; if(!D.cars.some(c=>c.id===D.cur)){D.cur=D.cars[0].id;ch=true;} [D.fuel,D.rep,D.pl,D.acc].forEach(a=>a.forEach(x=>{ if(!D.cars.some(c=>c.id===x.car)){x.car=D.cars[0].id;ch=true;} })); return ch; };
   if(linkOrphans()) persist();
   const car=()=>D.cars.find(c=>c.id===D.cur)||null;
-  const mine=k=>D.cars.length?D[k].filter(x=>x.car===D.cur||x.k==='lic'):D[k];
+  const SHK=['lic','jaw','aut'], NEWK=['liq','tyr','aut','jaw'], RK=Object.keys(PK);
+  const mine=k=>D.cars.length?D[k].filter(x=>x.car===D.cur||SHK.includes(x.k)):D[k];
   const cfg=()=>{ const c=car(); if(!c) return D.cfg; if(!c.cfg) c.cfg=JSON.parse(JSON.stringify(D.cfg)); ['lic','crt'].forEach(k=>{ if(!c.cfg[k]) c.cfg[k]={m:120}; }); return c.cfg; };
+  /* إعداد تذكير بطاقة: الرخصة وجواز والطريق السيار مشتركة بين كل السيارات (D.cfg)، وغيرها خاصة بكل سيارة */
+  const ck=k=>{ if(SHK.includes(k)){ if(!D.cfg[k]) D.cfg[k]={m:k==='lic'?120:0}; return D.cfg[k]; } const c=cfg(); if(!c[k]) c[k]={m:k==='crt'?120:0}; return c[k]; };
   /* ربط معطيات voiture.xlsx بالسيارة 74118 أ 40 (مرة واحدة) */
   if(!D.xlsCarV1){
     let pc=D.cars.find(x=>String(x.num)==='74118'&&String(x.reg)==='40'&&String(x.let).replace(/[أإآ]/g,'ا')==='ا');
@@ -1393,25 +1414,30 @@ async function renderCar(){
   const curKm=()=>Math.max(0,...mine('fuel').map(x=>x.odo||0),...mine('rep').map(x=>x.odo||0),...mine('pl').map(x=>x.km||0));
 
   const jawBal=()=>Math.round(mine('pl').reduce((s,x)=>s+(x.k==='jaw'?(+x.a||0)+(+x.adj||0):x.jw?-(+x.a||0):0),0)*100)/100;
-  const money=n=>(Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2}).replace(/,/g,' ');
+  const money=n=>(Math.round((+n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/,/g,' ');
   const validTo=x=>{ if(x.until) return x.until; if(!x.val) return ''; const d=pd(x.d);d.setMonth(d.getMonth()+x.val);return ymd(d); };
   const lastJaw=()=>mine('pl').filter(x=>x.k==='jaw'&&validTo(x)).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0];
   const jawBase=e=>Math.round((jawBal()-(e?+e.a||0:0))*100)/100;
   const TF=[['sv','الخدمة'],['tp','النوع'],['qt','الكمية'],['sz','المقاسات']];
   const tyrParse=nt=>{ const o={}; String(nt||'').split(' | ').forEach(p=>{ const f=TF.find(t=>p.indexOf(t[1]+': ')===0); if(f) o[f[0]]=p.slice(f[1].length+2); else if(p) o.sv=p; }); return o; };
   function pstat(k){
-    if(['liq','tyr','aut','jaw'].includes(k)) return null;
     const last=mine('pl').filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0];
-    if(!last) return null;
-    const c=cfg()[k], b=pd(last.d), nd=new Date(b.getFullYear(),b.getMonth()+c.m,b.getDate());
-    const dl=Math.round((nd-t0)/864e5); let fr=clamp(dl/Math.round((nd-b)/864e5)), parts=[dl>=0?'بعد '+dl+' يوماً':'متأخر بـ '+(-dl)+' يوماً'], over=dl<0;
-    if(k==='vid'&&last.km&&c.km){
+    const c=ck(k), mm=+c.m>0?Math.round(+c.m):0;
+    /* موعد قادم أُدخل يدوياً: صالح لدورة السجل الحالي فقط */
+    const manual=!!c.nx&&(c.nxFor||0)===(last?last.id:0);
+    if(!manual&&(!last||(NEWK.includes(k)&&!mm))) return null;
+    const addM=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,d.getDate());
+    let nd,b;
+    if(manual){ nd=pd(c.nx); b=last?pd(last.d):(mm?addM(nd,-mm):t0); }
+    else { b=pd(last.d); nd=addM(b,mm); }
+    const dl=Math.round((nd-t0)/864e5); let fr=clamp(dl/Math.max(1,Math.round((nd-b)/864e5))), parts=[dl>=0?'بعد '+dl+' يوماً':'متأخر بـ '+(-dl)+' يوماً'], over=dl<0;
+    if(k==='vid'&&last&&last.km&&c.km){
       const kl=last.km+c.km-curKm(), fk=clamp(kl/c.km);
       parts=[kl>=0?'بعد '+fmt(kl)+' كلم':'تجاوز '+fmt(-kl)+' كلم']; if(dl>=0) parts.push('أو '+dl+' يوماً'); else parts.push('متأخر بـ '+(-dl)+' يوماً');
       if(kl<0) over=true; fr=Math.min(fr,fk);
     }
     const after=m=>new Date(t0.getFullYear(),t0.getMonth()+m,t0.getDate());
-    return {last,fr,over,rank:over?Math.min(dl,0):dl,txt:parts.join(' '),lvl:over||nd<after(1)?'bad':nd>after(6)?'ok':'warn'};
+    return {last,nd,fr,over,rank:over?Math.min(dl,0):dl,txt:parts.join(' '),lvl:over||nd<after(1)?'bad':nd>after(6)?'ok':'warn'};
   }
 
   let cvIdx=0;
@@ -1447,12 +1473,12 @@ async function renderCar(){
     const fDist=fn>1?fw[fn-1].odo-fw[fn-2].odo:0, fCons=fDist>0&&fw[fn-2].l>0?100*fw[fn-2].l/fDist:null;
     const totDist=fn>1?fw[fn-1].odo-fw[0].odo:0;
     const fT=d=>d===0?'اليوم':d===1?'قبل يوم':d===2?'قبل يومين':d<=10?'قبل '+d+' أيام':'قبل '+d+' يوماً';
-    const row=(i,col,t,sub,amt,key)=>'<div class="tx"><div class="ic" style="background:'+col+'22">'+i+'</div><div class="m"><b>'+t+'</b><span>'+sub+'</span></div><div class="a">'+fmt(amt)+'</div>'+((key.startsWith('fuel:')||key.startsWith('rep:')||key.startsWith('acc:')||key.startsWith('pl:'))?'<button class="x" data-edit="'+key+'" aria-label="تعديل">✎</button>':'')+'<button class="x'+(armed===key?' arm':'')+'" data-del="'+key+'" aria-label="حذف">'+(armed===key?'تأكيد؟':'✕')+'</button></div>';
+    const row=(i,col,t,sub,amt,key)=>'<div class="tx"><div class="ic" style="background:'+col+'22">'+i+'</div><div class="m"><b>'+t+'</b><span>'+sub+'</span></div><div class="a">'+money(amt)+'</div>'+((key.startsWith('fuel:')||key.startsWith('rep:')||key.startsWith('acc:')||key.startsWith('pl:'))?'<button class="x" data-edit="'+key+'" aria-label="تعديل">✎</button>':'')+'<button class="x'+(armed===key?' arm':'')+'" data-del="'+key+'" aria-label="حذف">'+(armed===key?'تأكيد؟':'✕')+'</button></div>';
     const mkCard=k=>{
         const s=pstat(k), lq=['liq','tyr','aut','jaw'].includes(k)?mine('pl').filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0]:null, p=PK[k], C=2*Math.PI*27;
-        if(k==='jaw'){ const b=jawBal(); return '<div class="pc" data-card="'+k+'" tabindex="0"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(b<0?'var(--red)':'var(--green)')+'" stroke-width="7"/></svg><i>'+p.i+'</i></div><b>'+p.n+'</b><span class="s" style="font-size:17px'+(b<0?';color:var(--red)':'')+'"><bdi>'+money(b)+'</bdi> د.م</span><span class="l">'+(lastJaw()?'الرصيد الحالي · صالح لغاية '+fd(validTo(lastJaw())):'الرصيد الحالي')+'</span><button data-per="jaw">تعبئة</button></div>'; }
-        return '<div class="pc" data-card="'+k+'" tabindex="0"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(s||['liq','tyr','aut','jaw'].includes(k)?'var(--green)':'var(--line)')+'" stroke-width="7"/>'+((s&&s.fr<1)?'<circle cx="34" cy="34" r="27" fill="none" stroke="var(--red)" stroke-width="7" stroke-dasharray="'+((1-s.fr)*C)+' '+C+'"/>':'')+'</svg><i>'+p.i+'</i></div><b>'+p.n+'</b><span class="s '+(s?s.lvl:'none')+'">'+(s?s.txt:lq?esc(lq.nt||'مسجّل'):'غير مسجّل')+'</span><span class="l">'+(s?'آخر مرة: '+fd(s.last.d):lq?'آخر مرة: '+fd(lq.d):'')+'</span><button data-per="'+k+'">'+(s?'تم التجديد':'أضف')+'</button></div>';};
-    const cvFuel='<div class="pc" data-fc="fuel" tabindex="0"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(fl?'var(--green)':'var(--line)')+'" stroke-width="7"/></svg><i>⛽</i></div><b>الوقود</b><span class="s '+(fdays==null?'none':'ok')+'">'+(fdays==null?'لا توجد تعبئة مسجّلة':fT(fdays))+'</span><span class="l">'+(fl?'آخر مرة: '+fd(fl.d):'')+'</span><span class="l">'+(fl?'المبلغ: <bdi>'+money(+fl.a||0)+'</bdi> د.م · الكمية: '+(fl.l?f1(fl.l)+' ل':'—'):'')+'</span><span class="l">'+(fl?'المسافة: '+(fDist>0?fmt(fDist)+' كلم':'—')+' · النسبة: '+(fCons?f1(fCons)+' ل/100':'—'):'')+'</span><button data-it="fuel">تعبئة</button></div>';
+        if(k==='jaw'){ const b=jawBal(); return '<div class="pc" data-card="'+k+'" tabindex="0"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(b<0?'var(--red)':'var(--green)')+'" stroke-width="7"/></svg><i>'+p.i+'</i></div><b>'+p.n+'</b><span class="s" style="font-size:17px'+(b<0?';color:var(--red)':'')+'"><bdi>'+money(b)+'</bdi> د.م</span><span class="l">'+(lastJaw()?'الرصيد الحالي · صالح لغاية '+fd(validTo(lastJaw())):'الرصيد الحالي')+(s?' · '+s.txt:'')+'</span><button data-per="jaw">تعبئة</button></div>'; }
+        return '<div class="pc" data-card="'+k+'" tabindex="0"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(s||['liq','tyr','aut','jaw'].includes(k)?'var(--green)':'var(--line)')+'" stroke-width="7"/>'+((s&&s.fr<1)?'<circle cx="34" cy="34" r="27" fill="none" stroke="var(--red)" stroke-width="7" stroke-dasharray="'+((1-s.fr)*C)+' '+C+'"/>':'')+'</svg><i>'+p.i+'</i></div><b>'+p.n+'</b><span class="s '+(s?s.lvl:'none')+'">'+(s?s.txt:lq?esc(lq.nt||'مسجّل'):'غير مسجّل')+'</span><span class="l">'+(s?(s.last?'آخر مرة: '+fd(s.last.d):'الموعد: '+fd(ymd(s.nd))):lq?'آخر مرة: '+fd(lq.d):'')+'</span><button data-per="'+k+'">'+(s?'تم التجديد':'أضف')+'</button></div>';};
+    const cvFuel='<div class="pc" data-fc="fuel" tabindex="0"><div class="ring"><svg width="68" height="68" viewBox="0 0 68 68"><circle cx="34" cy="34" r="27" fill="none" stroke="'+(fl?'var(--green)':'var(--line)')+'" stroke-width="7"/></svg><i>⛽</i></div><b>الوقود</b><span class="s '+(fdays==null?'none':'ok')+'">'+(fdays==null?'لا توجد تعبئة مسجّلة':fT(fdays))+'</span><span class="l">'+(fl?'آخر مرة: '+fd(fl.d):'')+'</span><span class="l">'+(fl?'المبلغ: <bdi>'+money(+fl.a||0)+'</bdi> د.م · الكمية: '+(fl.l?f1(fl.l)+' ل':'—'):'')+'</span><span class="l">&nbsp;</span><button data-it="fuel">تعبئة</button></div>';
     const cvList=[cvFuel,...CARD_ORDER.map(mkCard)].map((h,i)=>h.replace(/<button[^>]*>.*?<\/button>/g,'').replace(/ (data-card|data-fc)="[^"]*"| tabindex="0"/g,'').replace('<div class="pc"','<div class="pc" data-i="'+i+'" data-k="'+(i===0?'fuel':CARD_ORDER[i-1])+'"'));
     if(cvIdx>=cvList.length) cvIdx=0;
     const itemsHtml='<div class="cv" id="cv" dir="ltr">'+cvList.join('')+'</div><div class="cvd">'+cvList.map((_,i)=>'<i data-d="'+i+'"></i>').join('')+'</div>';
@@ -1473,9 +1499,9 @@ async function renderCar(){
       '<div style="--ac:'+AC[st.tab]+'">'+panel+'</div>'
     ) : (
       '<div class="dial"><div class="dtop">'+plateBtn()+'<div class="pt"><button data-p="a" class="'+(st.p==='a'?'on':'')+'">الكل</button><button data-p="m" class="'+(st.p==='m'?'on':'')+'">'+MN[selM]+'</button><button data-p="y" class="'+(st.p==='y'?'on':'')+'">'+selY+'</button></div></div>'+
-      '<div class="gauge"><svg viewBox="0 0 200 112"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="var(--line)" stroke-width="16"/>'+arcs+'</svg><div class="mid"><b>'+fmt(T)+'</b><span>درهم</span></div></div>'+
-      '<div class="leg"><span><i class="dot" style="background:#E8833A"></i>وقود <b>'+fmt(tf)+'</b></span><span><i class="dot" style="background:#3B82C4"></i>إصلاح <b>'+fmt(tr)+'</b></span><span><i class="dot" style="background:#8B5CF6"></i>مختلفة <b>'+fmt(tp)+'</b></span><span><i class="dot" style="background:#14A38B"></i>أكسسوارات <b>'+fmt(ta)+'</b></span></div>'+
-      '<div class="tiles"><div class="tile"><b>'+fmt(T)+'</b><span>المصاريف (د.م)</span></div><div class="tile"><b>'+(totDist>0?fmt(totDist):'—')+'</b><span>المسافة (كلم)</span></div><div class="tile"><b>'+(od.length?fmt(ck):'—')+'</b><span>العداد (كلم)</span></div></div>'+
+      '<div class="gauge"><svg viewBox="0 0 200 112"><path d="M20 100A80 80 0 0 1 180 100" fill="none" stroke="var(--line)" stroke-width="16"/>'+arcs+'</svg><div class="mid"><b>'+money(T)+'</b><span>درهم</span></div></div>'+
+      '<div class="leg"><span><i class="dot" style="background:#E8833A"></i>وقود <b>'+money(tf)+'</b></span><span><i class="dot" style="background:#3B82C4"></i>إصلاح <b>'+money(tr)+'</b></span><span><i class="dot" style="background:#8B5CF6"></i>مختلفة <b>'+money(tp)+'</b></span><span><i class="dot" style="background:#14A38B"></i>أكسسوارات <b>'+money(ta)+'</b></span></div>'+
+      '<div class="tiles"><div class="tile"><b>'+money(T)+'</b><span>المصاريف (د.م)</span></div><div class="tile"><b>'+(totDist>0?fmt(totDist):'—')+'</b><span>المسافة (كلم)</span></div><div class="tile"><b>'+(od.length?fmt(ck):'—')+'</b><span>العداد (كلم)</span></div></div>'+
       itemsHtml+'</div>'
     );
     sh.querySelectorAll('[data-newcar]').forEach(b=>b.onclick=()=>openCarForm());
@@ -1498,6 +1524,9 @@ async function renderCar(){
       const cv=sh.querySelector('#cv');
       if(cv){
         const cs=[...cv.querySelectorAll('.pc')], n=cs.length, ds=[...sh.querySelectorAll('.cvd i')];
+        /* توحيد مقاس كل البطائق على مقاس بطاقة الوقود */
+        const fixH=()=>{ cs.forEach(c=>{c.style.height='';}); const h=cs[0]?cs[0].offsetHeight:0; if(h>0) cs.forEach(c=>{c.style.height=h+'px';}); };
+        fixH(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fixH);
         const place=()=>{
           cs.forEach((c,i)=>{
             let o=(i-cvIdx)%n; if(o>n/2) o-=n; if(o<-n/2) o+=n;
@@ -1555,9 +1584,12 @@ async function renderCar(){
       if(k==='fuel'){
         const fl=[...mine('fuel')].sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
         const ft=fl.reduce((s,x)=>s+(+x.a||0),0);
+        /* المسافة المقطوعة = عداد التعبئة اللاحقة - عداد التعبئة الحالية */
+        const wo2=[...mine('fuel')].filter(x=>x.odo>0).sort((a,b)=>a.odo-b.odo||a.d.localeCompare(b.d)), dist={};
+        wo2.forEach((x,i)=>{ if(i<wo2.length-1&&wo2[i+1].odo>x.odo) dist[x.id]=wo2[i+1].odo-x.odo; });
         const fs=openPanel('<h3>⛽ الوقود</h3>'
           +(fl.length?'<div class="info"><span>عدد العمليات: '+fl.length+'</span><b>المجموع: <bdi>'+money(ft)+'</bdi> د.م</b></div>':'<div class="empty">لا توجد عمليات مسجّلة لهذه البطاقة.</div>')
-          +fl.map(x=>'<div class="tx"><div class="ic" style="background:#E8833A22">⛽</div><div class="m"><b>'+fd(x.d)+'</b><span>'+[x.l?f1(x.l)+' لتر':'',x.p?f2(x.p)+' د.م/ل':'',x.odo?fmt(x.odo)+' كلم':''].filter(Boolean).join(' · ')+'</span></div><div class="a"><bdi>'+money(+x.a||0)+'</bdi></div><button class="x" data-oe="'+x.id+'" aria-label="تعديل">✎</button><button class="x'+(arm===x.id?' arm':'')+'" data-od="'+x.id+'" aria-label="حذف">'+(arm===x.id?'تأكيد؟':'✕')+'</button></div>').join('')
+          +fl.map(x=>'<div class="tx"><div class="ic" style="background:#E8833A22">⛽</div><div class="m"><b>'+fd(x.d)+'</b><span>'+[(x.p||(x.l>0?(+x.a||0)/x.l:0))?f2(x.p||(+x.a||0)/x.l)+' د.م/ل':'',x.l?f1(x.l)+' لتر':'',dist[x.id]?fmt(dist[x.id])+' كلم':''].filter(Boolean).join(' · ')+'</span></div><div class="a"><bdi>'+money(+x.a||0)+'</bdi></div><button class="x" data-oe="'+x.id+'" aria-label="تعديل">✎</button><button class="x'+(arm===x.id?' arm':'')+'" data-od="'+x.id+'" aria-label="حذف">'+(arm===x.id?'تأكيد؟':'✕')+'</button></div>').join('')
           );
         fs.querySelectorAll('[data-oe]').forEach(b=>b.onclick=()=>{ const it=D.fuel.find(x=>x.id===+b.dataset.oe); if(it) openSheet('fuel',String(it.id),it); });
         fs.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{
@@ -1571,7 +1603,7 @@ async function renderCar(){
       const total=list.filter(x=>x.k===k).reduce((s,x)=>s+(+x.a||0),0);
       const sheet=openPanel('<h3>'+PK[k].i+' '+PK[k].n+'</h3>'
         +(list.length?'<div class="info"><span>عدد العمليات: '+list.length+'</span><b>المجموع: <bdi>'+money(total)+'</bdi> د.م</b></div>':'<div class="empty">لا توجد عمليات مسجّلة لهذه البطاقة.</div>')
-        +list.map(x=>'<div class="tx"><div class="ic" style="background:#8B5CF622">'+PK[x.k].i+'</div><div class="m"><b>'+fd(x.d)+'</b><span>'+[x.k!==k?PK[x.k].n:'',x.km?fmt(x.km)+' كلم':'',esc(x.nt||''),x.pol?'بوليصة '+esc(x.pol):''].filter(Boolean).join(' · ')+'</span></div><div class="a"><bdi>'+money(+x.a||0)+'</bdi></div><button class="x" data-oe="'+x.id+'" aria-label="تعديل">✎</button><button class="x'+(arm===x.id?' arm':'')+'" data-od="'+x.id+'" aria-label="حذف">'+(arm===x.id?'تأكيد؟':'✕')+'</button></div>').join('')
+        +list.map(x=>'<div class="tx"><div class="ic" style="background:#8B5CF622">'+PK[x.k].i+'</div><div class="m"><b>'+fd(x.d)+'</b><span>'+[x.k!==k?PK[x.k].n:'',x.q?'الكمية: '+x.q:'',x.km?fmt(x.km)+' كلم':'',esc(x.nt||''),x.pol?'بوليصة '+esc(x.pol):''].filter(Boolean).join(' · ')+'</span></div><div class="a"><bdi>'+money(+x.a||0)+'</bdi></div><button class="x" data-oe="'+x.id+'" aria-label="تعديل">✎</button><button class="x'+(arm===x.id?' arm':'')+'" data-od="'+x.id+'" aria-label="حذف">'+(arm===x.id?'تأكيد؟':'✕')+'</button></div>').join('')
         );
       sheet.querySelectorAll('[data-oe]').forEach(b=>b.onclick=()=>{ const it=D.pl.find(x=>x.id===+b.dataset.oe); if(it) openSheet('per',it.k,it); });
       sheet.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{
@@ -1585,13 +1617,13 @@ async function renderCar(){
   function openSheet(kind,k,editItem=null){
     remember(()=>openSheet(kind,k,editItem));
     const ac=kind==='per'?AC.per:AC[kind], today=ymd(now); let h='', rc=editItem?.c||'eng';
-    const date='<label>التاريخ</label><input class="f" id="fd" type="date" value="'+(editItem?editItem.d:today)+'">';
+    const date='<label>التاريخ</label><input class="f" id="fd" '+DT_ATTR+' value="'+d2s(editItem?editItem.d:today)+'">';
     const tyrFields=it=>{ const o=tyrParse(it&&it.nt), f=(id,lab,ex)=>'<div><label>'+lab+'</label><input class="f" id="t_'+id+'" autocomplete="off" value="'+qa(o[id])+'" '+ex+'></div>';
       return '<div class="g2">'+f('sv','الخدمة','placeholder="تغيير، إصلاح، موازنة"')+f('tp','النوع','placeholder="العلامة أو الصنف"')+'</div><div class="g2">'+f('qt','الكمية','type="number" inputmode="numeric" min="1"')+f('sz','المقاسات','dir="auto" placeholder="195/65 R15"')+'</div>'; };
     const km=lab=>'<label>'+lab+'</label><input class="f" id="fk" type="number" inputmode="numeric" placeholder="اختياري" value="'+(editItem?(editItem.odo||editItem.km||''):'')+'">';
     if(kind==='fuel'){
       const lp=[...mine('fuel')].filter(x=>x.p).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0];
-      h='<h3>تعبئة وقود</h3><div class="g2"><div><label>اللترات</label><input class="f" id="fl" type="number" inputmode="decimal" step="0.01" value="'+(editItem?editItem.l||'':'')+'"></div><div><label>سعر اللتر</label><input class="f" id="fp" type="number" inputmode="decimal" step="0.01" value="'+(editItem?editItem.p:(lp?lp.p:''))+'"></div></div><label>المبلغ الإجمالي</label><input class="f" id="fa" type="number" inputmode="decimal" placeholder="0" value="'+(editItem?editItem.a:'')+'"><div class="g2"><div>'+date+'</div><div>'+km('العداد (كلم)')+'</div></div><button class="go" id="sv">حفظ التعبئة</button>';
+      h='<h3>تعبئة وقود</h3><div class="g2"><div><label>المبلغ الإجمالي</label><input class="f" id="fa" type="number" inputmode="decimal" step="0.01" placeholder="0.00" value="'+(editItem?editItem.a:'')+'"></div><div><label>اللترات</label><input class="f" id="fl" type="number" inputmode="decimal" step="0.01" value="'+(editItem?editItem.l||'':'')+'"></div></div><label>سعر اللتر (يُحسب تلقائياً)</label><input class="f" id="fp" type="number" inputmode="decimal" step="0.01" readonly tabindex="-1" value="'+(editItem?(editItem.l>0?f2(editItem.a/editItem.l):(editItem.p||'')):'')+'"><div class="g2"><div>'+date+'</div><div>'+km('العداد (كلم)')+'</div></div><button class="go" id="sv">حفظ التعبئة</button>';
     } else if(kind==='rep'){
       h='<h3>إصلاح</h3><div class="chips" id="rc">'+Object.keys(RC).map(c=>'<button class="chip'+(c===rc?' on':'')+'" data-c="'+c+'">'+RC[c][1]+' '+RC[c][0]+'</button>').join('')+'</div><label>المبلغ</label><input class="f" id="fa" type="number" inputmode="decimal" placeholder="0" value="'+(editItem?editItem.a:'')+'"><div class="g2"><div>'+date+'</div><div>'+km('العداد (كلم)')+'</div></div><label>ملاحظة</label><input class="f" id="fn" placeholder="مثال: تغيير أقراص الفرامل الأمامية" value="'+(editItem?esc(editItem.nt||''):'')+'"><button class="go" id="sv">حفظ الإصلاح</button>';
     } else if(kind==='acc'){
@@ -1603,15 +1635,17 @@ async function renderCar(){
         h='<h3>'+PK[k].i+' '+PK[k].n+'</h3><div class="g2"><div>'+date+'</div><div><label>المبلغ</label><input class="f" id="fa" type="number" inputmode="decimal" step="0.01" placeholder="0" value="'+ev('a')+'"></div></div><div class="g2"><div><label>محطة الانطلاق</label><input class="f" id="ffrom" autocomplete="off" value="'+ev('from')+'"></div><div><label>محطة الوصول</label><input class="f" id="fto" autocomplete="off" value="'+ev('to')+'"></div></div><label style="display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer;font-size:14px"><input type="checkbox" role="switch" id="fjw"'+(editItem&&editItem.jw?' checked':'')+' style="width:22px;height:22px;margin:0;accent-color:#8B5CF6"><span>الأداء بجواز</span></label><div style="font-size:12px;color:var(--muted);margin-top:8px">رصيد جواز: <bdi>'+money(jawBal()+(editItem&&editItem.jw?+editItem.a||0:0))+'</bdi> د.م</div><button class="go" id="sv">حفظ</button>';
       } else if(k==='jaw'){
         const lj=editItem||lastJaw();
-        h='<h3>'+PK[k].i+' '+PK[k].n+'</h3><div class="g2"><div><label>تاريخ التعبئة</label><input class="f" id="fd" type="date" value="'+(editItem?editItem.d:today)+'"></div><div><label>مبلغ التعبئة</label><input class="f" id="fa" type="number" inputmode="decimal" step="0.01" placeholder="0" value="'+ev('a')+'"></div></div><div class="g2"><div><label>صالح لغاية</label><input class="f" id="funtil" type="date" value="'+(lj?validTo(lj):'')+'"></div><div><label>'+(editItem?'الرصيد دون هذه التعبئة':'الرصيد الحالي')+'</label><input class="f" id="fbal" type="number" inputmode="decimal" step="0.01" value="'+jawBase(editItem)+'"></div></div><div style="font-size:13px;margin-top:10px">الرصيد بعد التعبئة: <b id="fsum"></b> د.م</div><button class="go" id="sv">حفظ التعبئة</button>';
-      } else h='<h3>'+PK[k].i+' '+PK[k].n+'</h3>'+(k==='liq'?'<label>نوع السائل</label><select class="f" id="fn">'+LQ.map(n=>'<option'+(editItem&&editItem.nt===n?' selected':'')+'>'+n+'</option>').join('')+'</select>':'')+'<div class="g2"><div><label>المبلغ</label><input class="f" id="fa" type="number" inputmode="decimal" placeholder="0" value="'+ev('a')+'"></div><div>'+date+'</div></div>'+(k==='ins'?'<label>رقم البوليصة</label><input class="f" id="fpol" dir="auto" autocomplete="off" placeholder="اختياري" value="'+esc((editItem||[...mine('pl')].filter(x=>x.k==='ins'&&x.pol).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0]||{}).pol||'').replace(/"/g,'&quot;')+'">':'')+(k==='vid'?'<div class="g2"><div>'+km('العداد عند الفيدونج')+'</div><div><label>التفاصيل</label><input class="f" id="fn" placeholder="اختياري" value="'+ev('nt')+'"></div></div>':'')+(k==='tyr'?tyrFields(editItem):'')+(['liq','tyr','ct'].includes(k)?km('العداد (كلم)'):'')+'<button class="go" id="sv">حفظ</button>';
+        h='<h3>'+PK[k].i+' '+PK[k].n+'</h3><div class="g2"><div><label>تاريخ التعبئة</label><input class="f" id="fd" '+DT_ATTR+' value="'+d2s(editItem?editItem.d:today)+'"></div><div><label>مبلغ التعبئة</label><input class="f" id="fa" type="number" inputmode="decimal" step="0.01" placeholder="0" value="'+ev('a')+'"></div></div><div class="g2"><div><label>صالح لغاية</label><input class="f" id="funtil" '+DT_ATTR+' value="'+d2s(lj?validTo(lj):'')+'"></div><div><label>'+(editItem?'الرصيد دون هذه التعبئة':'الرصيد الحالي')+'</label><input class="f" id="fbal" type="number" inputmode="decimal" step="0.01" value="'+jawBase(editItem)+'"></div></div><div style="font-size:13px;margin-top:10px">الرصيد بعد التعبئة: <b id="fsum"></b> د.م</div><button class="go" id="sv">حفظ التعبئة</button>';
+      } else h='<h3>'+PK[k].i+' '+PK[k].n+'</h3>'+(k==='liq'?'<label>نوع السائل</label><select class="f" id="fn">'+LQ.map(n=>'<option'+(editItem&&editItem.nt===n?' selected':'')+'>'+n+'</option>').join('')+'</select><label>الكمية</label><input class="f" id="fq" type="number" inputmode="decimal" step="0.01" placeholder="0.00" value="'+ev('q')+'">':'')+'<div class="g2"><div><label>المبلغ</label><input class="f" id="fa" type="number" inputmode="decimal" placeholder="0" value="'+ev('a')+'"></div><div>'+date+'</div></div>'+(k==='ins'?'<label>رقم البوليصة</label><input class="f" id="fpol" dir="auto" autocomplete="off" placeholder="اختياري" value="'+esc((editItem||[...mine('pl')].filter(x=>x.k==='ins'&&x.pol).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0]||{}).pol||'').replace(/"/g,'&quot;')+'">':'')+(k==='vid'?'<div class="g2"><div>'+km('العداد عند الفيدونج')+'</div><div><label>التفاصيل</label><input class="f" id="fn" placeholder="اختياري" value="'+ev('nt')+'"></div></div>':'')+(k==='tyr'?tyrFields(editItem):'')+(['liq','tyr','ct'].includes(k)?km('العداد (كلم)'):'')+'<button class="go" id="sv">حفظ</button>';
     }
-    const sheet=$('sheet'); sheet.style.setProperty('--ac',ac); sheet.innerHTML=h; $('bg').classList.add('open');
+    const sheet=$('sheet'); sheet.style.setProperty('--ac',ac); sheet.innerHTML=h; $('bg').classList.add('open'); bindDates(sheet);
     const v=id=>{const e=sheet.querySelector('#'+id); return e?parseFloat(e.value):NaN;};
     const g=id=>sheet.querySelector('#'+id);
+    /* المبالغ والأثمان تُعرض دائماً على شكل n.00 */
+    ['fa','fp','fbal'].forEach(id=>{ const e=g(id); if(!e) return; if(id==='fa') e.placeholder='0.00'; const fix=()=>{ if(e.value===''||!isFinite(+e.value)) return; e.value=f2(+e.value); }; fix(); if(!e.readOnly) e.addEventListener('blur',fix); });
     if(kind==='fuel'){
-      const upd=w=>{const l=v('fl'),p=v('fp'),a=v('fa'); if(w!=='a'&&l>0&&p>0) g('fa').value=f2(l*p); else if(w==='a'&&l>0&&a>0) g('fp').value=f2(a/l);};
-      ['fl','fp'].forEach(i=>g(i).oninput=()=>upd('l')); g('fa').oninput=()=>upd('a');
+      const upd=()=>{const l=v('fl'),a=v('fa'); g('fp').value=(l>0&&a>=0)?f2(a/l):'';};
+      g('fl').oninput=upd; g('fa').oninput=upd;
     }
     if(k==='jaw'&&kind==='per'){
       const sumUp=()=>{ g('fsum').textContent=money((v('fbal')||0)+(v('fa')||0)); };
@@ -1619,10 +1653,11 @@ async function renderCar(){
     }
     sheet.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{rc=b.dataset.c;sheet.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));});
     g('sv').onclick=()=>{
-      const a=v('fa'), d=g('fd').value||today, o=v('fk'), id=editItem?editItem.id:Date.now();
+      const a=v('fa'), d=s2d(g('fd').value), o=v('fk'), id=editItem?editItem.id:Date.now();
+      if(!d){ g('fd').style.borderColor='var(--red)'; g('fd').focus(); return; }
       if(kind==='acc'&&!g('fn').value.trim()){g('fn').style.borderColor='var(--red)';g('fn').focus();return;}
       if((kind!=='per'||['liq','tyr','aut','jaw'].includes(k))&&!(a>=0)){g('fa').style.color='var(--red)';g('fa').focus();return;}
-      if(kind==='fuel'){const l=v('fl'),p=v('fp'),item={id,d,a,l:l>0?l:0,p:a===0?0:p>0?p:(l>0?a/l:0),odo:o>0?o:0,car:editItem?editItem.car:D.cur};if(editItem)D.fuel=D.fuel.map(x=>x.id===id?item:x);else D.fuel.push(item);}
+      if(kind==='fuel'){const l=v('fl'),p=v('fp'),item={id,d,a,l:l>0?l:0,p:l>0?Math.round(a/l*100)/100:0,odo:o>0?o:0,car:editItem?editItem.car:D.cur};if(editItem)D.fuel=D.fuel.map(x=>x.id===id?item:x);else D.fuel.push(item);}
       else if(kind==='rep'){const item={id,d,c:rc,a,odo:o>0?o:0,nt:g('fn').value.trim(),car:editItem?editItem.car:D.cur};if(editItem)D.rep=D.rep.map(x=>x.id===id?item:x);else D.rep.push(item);}
       else if(kind==='acc'){const item={id,d,a,n:g('fn').value.trim(),odo:o>0?o:0,car:editItem?editItem.car:D.cur};if(editItem)D.acc=D.acc.map(x=>x.id===id?item:x);else D.acc.push(item);}
       else {
@@ -1634,11 +1669,11 @@ async function renderCar(){
         put({id,d,k,a,km:0,from,to,jw,nt:from+' ← '+to+(jw?' (بجواز)':''),car});
       }
       else if(k==='jaw'){
-        const until=g('funtil').value, bal=v('fbal'), adj=Math.round(((editItem?+editItem.adj||0:0)+(isFinite(bal)?bal-jawBase(editItem):0))*100)/100;
+        const until=s2d(g('funtil').value), bal=v('fbal'), adj=Math.round(((editItem?+editItem.adj||0:0)+(isFinite(bal)?bal-jawBase(editItem):0))*100)/100;
         put({id,d,k,a,km:0,until,adj,nt:[until?'صالح لغاية '+until:'',adj?'تسوية '+adj:''].filter(Boolean).join(' · '),car});
       }
       else{
-        put({id,d,k,a:a>0?a:0,km:o>0?o:0,nt:k==='tyr'?TF.map(t=>{const x=g('t_'+t[0]).value.replace(/\|/g,'/').trim(); return x?t[1]+': '+x:'';}).filter(Boolean).join(' | '):g('fn')?g('fn').value.trim():'',car,...(k==='ins'?{pol:g('fpol').value.trim()}:{})});
+        put({id,d,k,a:a>0?a:0,km:o>0?o:0,nt:k==='tyr'?TF.map(t=>{const x=g('t_'+t[0]).value.replace(/\|/g,'/').trim(); return x?t[1]+': '+x:'';}).filter(Boolean).join(' | '):g('fn')?g('fn').value.trim():'',car,...(k==='ins'?{pol:g('fpol').value.trim()}:{}),...(k==='liq'?{q:(v('fq')>0?v('fq'):0)}:{})});
       }
       }
       persist(); $('bg').classList.remove('open'); draw(); showToast(k==='aut'&&g('fjw').checked&&jawBal()<0?'تم الحفظ، لكن رصيد جواز غير كافٍ':editItem?'تم تعديل المعطيات':'تم الحفظ');
@@ -1690,22 +1725,22 @@ async function renderCar(){
     return c;
   }
   function xlRows(k,cid){
-    const M=n=>cid==null?mine(n):D[n].filter(x=>x.car===cid||x.k==='lic');
+    const M=n=>cid==null?mine(n):D[n].filter(x=>x.car===cid||SHK.includes(x.k));
     const by=(a,b)=>a.d.localeCompare(b.d)||a.id-b.id;
     if(k==='fuel') return [...M('fuel')].sort(by).map(x=>[x.odo||'',x.d,+x.a||0,x.l>0?'تعبئة '+(+(+x.l).toFixed(2))+' لتر':'تعبئة وقود']);
     if(k==='rep') return [...M('rep')].sort(by).map(x=>[x.odo||'',x.d,+x.a||0,(RC[x.c]?RC[x.c][0]:'أخرى')+(x.nt?' - '+x.nt:'')]);
     if(k==='per') return [...M('pl')].sort(by).map(x=>{
-      const m=(cfg()[x.k]||{}).m; let until=x.k==='jaw'?validTo(x):'';
+      const m=(ck(x.k)||{}).m; let until=x.k==='jaw'?validTo(x):'';
       if(x.k!=='jaw'&&m){const e=pd(x.d);e.setMonth(e.getMonth()+m);until=ymd(e);}
       const t=x.k==='tyr'?tyrParse(x.nt):{};
-      return [x.km||'',x.d,+x.a||0,(PK[x.k]?PK[x.k].n:'')+(x.nt?' - '+x.nt:''),until,x.pol||'',x.from||'',x.to||'',x.k==='aut'?(x.jw?'جواز':'أداء مباشر'):'',x.k==='liq'?x.nt||'':'',t.sv||'',t.tp||'',t.qt||'',t.sz||''];
+      return [x.km||'',x.d,+x.a||0,(PK[x.k]?PK[x.k].n:'')+(x.nt?' - '+x.nt:''),until,x.pol||'',x.from||'',x.to||'',x.k==='aut'?(x.jw?'جواز':'أداء مباشر'):'',x.k==='liq'?x.nt||'':'',t.sv||'',t.tp||'',t.qt||'',t.sz||'',x.k==='liq'&&x.q?x.q:''];
     });
     return [...M('acc')].sort(by).map(x=>[x.odo||'',x.d,+x.a||0,x.n||'']);
   }
   function xlSheetXml(rows,k){
-    const X=k==='per'?['صالح لغاية','رقم البوليصة','محطة الانطلاق','محطة الوصول','طريقة الأداء','نوع السائل','خدمة الإطارات','صنف الإطارات','عدد الإطارات','المقاسات']:[];
+    const X=k==='per'?['صالح لغاية','رقم البوليصة','محطة الانطلاق','محطة الوصول','طريقة الأداء','نوع السائل','خدمة الإطارات','صنف الإطارات','عدد الإطارات','المقاسات','كمية السائل']:[];
     const PT=plateText(car());
-    let r='<row r="1">'+[...XL_HEAD,...X].map((h,i)=>'<c r="'+'ABCDEFGHIJKLMNO'[i]+'1" t="inlineStr" s="1"><is><t>'+xe(h)+'</t></is></c>').join('')+'</row>';
+    let r='<row r="1">'+[...XL_HEAD,...X].map((h,i)=>'<c r="'+'ABCDEFGHIJKLMNOP'[i]+'1" t="inlineStr" s="1"><is><t>'+xe(h)+'</t></is></c>').join('')+'</row>';
     rows.forEach((row,n)=>{
       const rn=n+2; let c='';
       if(row[0]!=='') c+='<c r="A'+rn+'" s="3"><v>'+(+row[0])+'</v></c>';
@@ -1713,10 +1748,10 @@ async function renderCar(){
       c+='<c r="C'+rn+'" s="3"><v>'+(+row[2])+'</v></c>';
       c+='<c r="D'+rn+'" t="inlineStr"><is><t xml:space="preserve">'+xe(row[3])+'</t></is></c>';
       c+='<c r="E'+rn+'" s="3" t="inlineStr"><is><t xml:space="preserve">'+xe(PT)+'</t></is></c>';
-      X.forEach((h,j)=>{ const v=row[4+j]; if(v) c+='<c r="'+'FGHIJKLMNO'[j]+rn+'" t="inlineStr"><is><t xml:space="preserve">'+xe(v)+'</t></is></c>'; });
+      X.forEach((h,j)=>{ const v=row[4+j]; if(v) c+='<c r="'+'FGHIJKLMNOP'[j]+rn+'" t="inlineStr"><is><t xml:space="preserve">'+xe(v)+'</t></is></c>'; });
       r+='<row r="'+rn+'">'+c+'</row>';
     });
-    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="2" width="16" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/><col min="4" max="4" width="38" customWidth="1"/><col min="5" max="5" width="18" customWidth="1"/>'+(X.length?'<col min="6" max="15" width="18" customWidth="1"/>':'')+'</cols><sheetData>'+r+'</sheetData></worksheet>';
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"/></sheetViews><cols><col min="1" max="1" width="14" customWidth="1"/><col min="2" max="2" width="16" customWidth="1"/><col min="3" max="3" width="14" customWidth="1"/><col min="4" max="4" width="38" customWidth="1"/><col min="5" max="5" width="18" customWidth="1"/>'+(X.length?'<col min="6" max="16" width="18" customWidth="1"/>':'')+'</cols><sheetData>'+r+'</sheetData></worksheet>';
   }
   async function saveXlsxBlob(blob,name){
     try{
@@ -1782,7 +1817,7 @@ async function renderCar(){
   function importSheetRows(k,rows){
     const res={added:0,dup:0,bad:0};
     const first=rows[0]||[], hm={};
-    first.forEach((v,i)=>{ const s=xlNorm(v); if(s.indexOf('العداد')>-1) hm.o=i; else if(s.indexOf('التاريخ')>-1) hm.d=i; else if(s.indexOf('المبلغ')>-1) hm.a=i; else if(s.indexOf('العمليه')>-1) hm.t=i; else if(s.indexOf('رقمالسياره')>-1) hm.c=i; else if(s.indexOf('البوليصه')>-1) hm.p=i; });
+    first.forEach((v,i)=>{ const s=xlNorm(v); if(s.indexOf('العداد')>-1) hm.o=i; else if(s.indexOf('التاريخ')>-1) hm.d=i; else if(s.indexOf('المبلغ')>-1) hm.a=i; else if(s.indexOf('العمليه')>-1) hm.t=i; else if(s.indexOf('رقمالسياره')>-1) hm.c=i; else if(s.indexOf('كميهالسائل')>-1) hm.q=i; else if(s.indexOf('البوليصه')>-1) hm.p=i; });
     const hasHead=hm.d!=null&&hm.a!=null;
     const col=hasHead?{o:hm.o,d:hm.d,a:hm.a,t:hm.t!=null?hm.t:3,c:hm.c}:{o:0,d:1,a:2,t:3,c:4};
     const keyOf=r=>[+r[0]||0,r[1],+(+r[2]).toFixed(2),xlNorm(r[3])].join('|');
@@ -1797,7 +1832,7 @@ async function renderCar(){
       let item;
       if(k==='fuel'){ const m=op.match(/(\d+(?:[.,]\d+)?)\s*لتر/), l=m?parseFloat(m[1].replace(',','.')):0; item={d,a,l,p:l>0?a/l:0,odo:o}; }
       else if(k==='rep'){ let c='oth',nt=op; for(const kk of Object.keys(RC)){ if(op.indexOf(RC[kk][0])===0){ c=kk; nt=op.slice(RC[kk][0].length).replace(/^\s*[-–:]\s*/,''); break; } } item={d,c,a,odo:o,nt}; }
-      else if(k==='per'){ let kk=null,nt=''; for(const x of Object.keys(PK)){ if(op.indexOf(PK[x].n)===0){ kk=x; nt=op.slice(PK[x].n.length).replace(/^\s*[-–:]\s*/,''); break; } } if(!kk){ res.bad++; return; } item={d,k:kk,a,km:o,nt}; if(kk==='ins'&&hm.p!=null&&row[hm.p]!=null) item.pol=String(row[hm.p]).trim(); if(kk==='aut'){ item.jw=nt.indexOf('(بجواز)')>-1; const ft=nt.replace(' (بجواز)','').split(' ← '); item.from=ft[0]||''; item.to=ft[1]||''; } if(kk==='jaw'){ item.val=+((nt.match(/صلاحية (\d+)/)||[])[1]||0); item.until=(nt.match(/صالح لغاية (\d{4}-\d{2}-\d{2})/)||[])[1]||''; item.adj=+((nt.match(/تسوية (-?[\d.]+)/)||[])[1]||0); } }
+      else if(k==='per'){ let kk=null,nt=''; for(const x of Object.keys(PK)){ if(op.indexOf(PK[x].n)===0){ kk=x; nt=op.slice(PK[x].n.length).replace(/^\s*[-–:]\s*/,''); break; } } if(!kk){ res.bad++; return; } item={d,k:kk,a,km:o,nt}; if(kk==='liq'&&hm.q!=null){ const qq=toNum(row[hm.q]); if(qq>0) item.q=qq; } if(kk==='ins'&&hm.p!=null&&row[hm.p]!=null) item.pol=String(row[hm.p]).trim(); if(kk==='aut'){ item.jw=nt.indexOf('(بجواز)')>-1; const ft=nt.replace(' (بجواز)','').split(' ← '); item.from=ft[0]||''; item.to=ft[1]||''; } if(kk==='jaw'){ item.val=+((nt.match(/صلاحية (\d+)/)||[])[1]||0); item.until=(nt.match(/صالح لغاية (\d{4}-\d{2}-\d{2})/)||[])[1]||''; item.adj=+((nt.match(/تسوية (-?[\d.]+)/)||[])[1]||0); } }
       else { if(!op){ res.bad++; return; } item={d,a,n:op,odo:o}; }
       const rowForKey=[o||'',d,a,k==='fuel'?(item.l>0?'تعبئة '+(+(+item.l).toFixed(2))+' لتر':'تعبئة وقود'):k==='rep'?(RC[item.c][0]+(item.nt?' - '+item.nt:'')):k==='per'?(PK[item.k].n+(item.nt?' - '+item.nt:'')):item.n];
       const seen=seenFor(cid), key=keyOf(rowForKey); if(seen.has(key)){ res.dup++; return; } seen.add(key);
@@ -1836,29 +1871,41 @@ async function renderCar(){
   }
   const closeReminders=()=>{ st.view=remFrom; draw(); };
   function drawReminders(){
-    const CL={tax:'#D9822B',ct:'#2F80C9',ins:'#1F9D73',vid:'#8B5CF6',lic:'#D6316C',crt:'#64748B'};
+    const CL={tax:'#D9822B',ct:'#2F80C9',ins:'#1F9D73',vid:'#8B5CF6',lic:'#D6316C',crt:'#64748B',liq:'#0EA5A4',tyr:'#475569',aut:'#B45309',jaw:'#7C3AED'};
     const css='<style>.rm{border-radius:22px;padding:14px;margin-top:14px;background:color-mix(in srgb,var(--c) 10%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent)}'
       +'.rm .hd{display:flex;align-items:center;gap:10px;font:800 15px Tajawal}.rm .hd i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c);font-size:19px}'
-      +'.rm label{display:block;margin:10px 0 4px;font:700 12px Tajawal;color:var(--muted)}.rm input.f{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:800 18px Cairo;text-align:center}.rm input.f:focus{outline:2px solid var(--c)}.rm .nx{font:700 12px Tajawal;color:var(--muted);text-align:center;margin-top:8px}.rm .nx b{color:var(--ink)}</style>';
+      +'.rm label{display:block;margin:10px 0 4px;font:700 12px Tajawal;color:var(--muted)}.rm input.f{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:800 18px Cairo;text-align:center}.rm input.f:focus{outline:2px solid var(--c)}.rm .nx{font:700 12px Tajawal;color:var(--muted);text-align:center;margin-top:8px}.rm .nx b{color:var(--ink)}.rm input.f[data-date]{font-size:15px;padding:12px 8px}.rm .nx:empty{display:none}</style>';
     const block=(id,val,unit)=>'<label for="'+id+'">'+unit+'</label><input class="f" id="'+id+'" type="number" inputmode="numeric" value="'+val+'">';
     let h=css+'<h3>إعدادات التذكيرات'+(car()?' <span dir="ltr" style="display:inline-flex;gap:0;margin-inline-start:8px"><bdi>'+qa(car().num)+'</bdi><span>|</span><bdi>'+qa(car().let)+'</bdi><span>|</span><bdi>'+qa(car().reg)+'</bdi></span>':'')+'</h3>';
-    DK.forEach(k=>{
-      const c=cfg()[k];
-      h+='<section class="rm" style="--c:'+CL[k]+'"><div class="hd"><i>'+PK[k].i+'</i>'+PK[k].n+'</div>'+block('cm_'+k,c.m,'يتكرر كل (شهر)')+(k==='vid'?block('ck_vid',c.km,'أو كل (كلم)'):'')+'<div class="nx" id="nx_'+k+'"></div></section>';
+    RK.forEach(k=>{
+      const c=ck(k), s0=pstat(k);
+      h+='<section class="rm" style="--c:'+CL[k]+'"><div class="hd"><i>'+PK[k].i+'</i>'+PK[k].n+'</div><div class="g2"><div>'+block('cm_'+k,c.m>0?c.m:'','يتكرر كل (شهر)')+'</div><div><label for="cn_'+k+'">الموعد القادم</label><input class="f" id="cn_'+k+'" '+DT_ATTR+' value="'+(s0?d2s(ymd(s0.nd)):'')+'"></div></div>'+(k==='vid'?block('ck_vid',c.km,'أو كل (كلم)'):'')+'<div class="nx" id="nx_'+k+'"></div></section>';
     });
-    $('main').innerHTML=h+'<button class="go" id="csv" style="--ac:#8B5CF6">حفظ</button>';
-    const next=k=>{
-      const last=mine('pl').filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0], m=Math.round(+$('cm_'+k).value);
-      if(!last){ $('nx_'+k).textContent='سجّل آخر مرة ليظهر الموعد القادم'; return; }
-      const d=pd(last.d); d.setMonth(d.getMonth()+(m>0?m:cfg()[k].m));
-      $('nx_'+k).innerHTML='الموعد القادم: <b>'+fd(ymd(d))+'</b>';
-    };
-    DK.forEach(k=>{ $('cm_'+k).oninput=()=>next(k); });
-    DK.forEach(next);
+    $('main').innerHTML=h+'<button class="go" id="csv" style="--ac:#8B5CF6">حفظ</button>'; bindDates($('main'));
+    /* تعبئة إحدى الخانتين تغني عن الأخرى: المدة تحسب الموعد من آخر عملية، والموعد يحسب المدة */
+    const lastOf=k=>mine('pl').filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0];
+    const addMo=(d,n)=>ymd(new Date(d.getFullYear(),d.getMonth()+n,d.getDate()));
+    const monthsBetween=(a,b)=>Math.max(1,Math.round((b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+(b.getDate()-a.getDate())/30));
+    const src={};
+    RK.forEach(k=>{
+      if(!lastOf(k)) $('nx_'+k).textContent='لا توجد عملية مسجّلة: أدخل الموعد القادم مباشرة ليظهر التذكير';
+      const onM=()=>{ src[k]='m'; const last=lastOf(k), m=Math.round(+$('cm_'+k).value); if(last&&m>0) $('cn_'+k).value=d2s(addMo(pd(last.d),m)); };
+      const onD=()=>{ src[k]='d'; const last=lastOf(k), v=s2d($('cn_'+k).value); if(last&&v) $('cm_'+k).value=monthsBetween(pd(last.d),pd(v)); };
+      $('cm_'+k).oninput=onM; $('cn_'+k).oninput=onD; $('cn_'+k).onchange=onD;
+    });
     $('csv').onclick=()=>{
-      DK.forEach(k=>{ const m=parseFloat($('cm_'+k).value); if(m>0) cfg()[k].m=Math.round(m); });
-      const q=parseFloat($('ck_vid').value); if(q>0) cfg().vid.km=Math.round(q);
-      cfg(); D.cars.forEach(c=>{ if(c.cfg) c.cfg.lic={...cfg().lic}; }); D.cfg.lic={...cfg().lic};
+      RK.forEach(k=>{
+        const c=ck(k), last=lastOf(k), m=Math.round(parseFloat($('cm_'+k).value)), raw=$('cn_'+k).value.trim(), dv=s2d(raw), isNew=NEWK.includes(k);
+        if(src[k]==='d'&&raw&&!dv) return; /* تاريخ ناقص: يُتجاهل */
+        if(src[k]==='d'){
+          if(dv){ c.nx=dv; c.nxFor=last?last.id:0; if(last) c.m=monthsBetween(pd(last.d),pd(dv)); else if(m>0) c.m=m; }
+          else { c.nx=''; c.nxFor=0; if(m>0) c.m=m; else if(isNew) c.m=0; }
+        } else if(src[k]==='m'){
+          if(last){ c.nx=''; c.nxFor=0; }
+          if(m>0) c.m=m; else if(isNew&&!c.nx) c.m=0;
+        }
+      });
+      const q=parseFloat($('ck_vid').value); if(q>0) ck('vid').km=Math.round(q);
       persist(); closeReminders(); showToast('تم الحفظ');
     };
   }
@@ -1883,7 +1930,7 @@ async function renderCar(){
     if(del) del.onclick=()=>{
       if(!sure){ sure=true; del.textContent=(!used||alone)?'اضغط مرة أخرى لتأكيد الحذف':'ستُحذف معها '+ops+' عملية. اضغط مرة أخرى للتأكيد'; return; }
       /* السيارة الوحيدة: تبقى عملياتها وتُربط بالسيارة التي تضاف لاحقاً */
-      if(!alone){ const other=D.cars.find(x=>x.id!==id).id; D.pl.forEach(x=>{ if(x.k==='lic'&&x.car===id) x.car=other; }); }
+      if(!alone){ const other=D.cars.find(x=>x.id!==id).id; D.pl.forEach(x=>{ if(SHK.includes(x.k)&&x.car===id) x.car=other; }); }
       if(!alone) ['fuel','rep','pl','acc'].forEach(k=>{ D[k]=D[k].filter(x=>x.car!==id); });
       D.cars=D.cars.filter(x=>x.id!==id); if(D.cur===id) D.cur=D.cars[0]?D.cars[0].id:null;
       persist(); $('bg').classList.remove('open'); draw(); showToast('تم حذف السيارة');
@@ -1898,11 +1945,12 @@ async function renderCar(){
       '<input class="f" id="pl" maxlength="3" placeholder="أ" aria-label="الحرف" value="'+qa(c.let)+'">'+
       '<input class="f" id="pr" inputmode="numeric" maxlength="2" placeholder="6" aria-label="رمز العمالة" value="'+qa(c.reg)+'"></div>'+
       f('ct','نوع السيارة',c.type)+f('ci','الترقيم الأولي',c.ini,'dir="ltr" placeholder="اختياري"')+'<div class="g2"><div>'+f('cy','عدد الأسطوانات',c.cyl,'type="number" inputmode="numeric" min="1" max="16"')+'</div><div>'+f('cp','القوة الجبائية',c.hp,'type="number" inputmode="numeric" min="1" max="99"')+'</div></div>'+f('cv','رقم الإطار الحديدي',c.vin,'dir="ltr" maxlength="17" autocapitalize="characters"')+
-      f('cf','تاريخ أول شروع في الاستعمال',c.id?c.first:ymd(now),'type="date"')+f('cx','تاريخ التحويل',c.id?c.transfer:ymd(now),'type="date"')+
+      f('cf','تاريخ أول شروع في الاستعمال',d2s(c.id?c.first:ymd(now)),DT_ATTR)+f('cx','تاريخ التحويل',d2s(c.id?c.transfer:ymd(now)),DT_ATTR)+
       '<div class="err" id="ce" role="alert"></div><button class="go" id="cs">حفظ السيارة</button>');
+    bindDates(sheet);
     const g=i=>sheet.querySelector('#'+i).value.trim();
     sheet.querySelector('#cs').onclick=()=>{
-      const o={id:c.id||Date.now(),num:g('pn'),let:g('pl'),reg:g('pr'),type:g('ct'),ini:g('ci'),cyl:g('cy'),hp:g('cp'),vin:g('cv').toUpperCase(),first:g('cf'),transfer:g('cx'),cfg:c.cfg};
+      const o={id:c.id||Date.now(),num:g('pn'),let:g('pl'),reg:g('pr'),type:g('ct'),ini:g('ci'),cyl:g('cy'),hp:g('cp'),vin:g('cv').toUpperCase(),first:s2d(g('cf')),transfer:s2d(g('cx')),cfg:c.cfg};
       const err=m=>sheet.querySelector('#ce').textContent=m;
       if(!o.num||!o.let||!o.reg) return err('أكمل خانات رقم السيارة الثلاث.');
       if(D.cars.some(x=>x.id!==o.id&&x.num===o.num&&x.let===o.let&&x.reg===o.reg)) return err('هذا الرقم مسجّل من قبل.');
@@ -1947,9 +1995,10 @@ let fuelStatsMode='a',fuelStatsYear=null,fuelStatsAll=false,fuelStatsCar=null,fu
 async function renderFuelStats(sheet){
   let D={fuel:[]},cars=[];
   try{ const raw=await storageGet('car:data',false); if(raw){ const j=JSON.parse(raw); if(j&&Array.isArray(j.fuel)){ cars=Array.isArray(j.cars)?j.cars:[]; if(!cars.some(c=>c.id===fuelStatsCar)) fuelStatsCar=j.cur; D.fuel=cars.length?j.fuel.filter(x=>x.car===fuelStatsCar):j.fuel;
-    if(fuelStatsCard!=='fuel'){ const pl=(j.pl||[]).filter(x=>!cars.length||x.car===fuelStatsCar||x.k==='lic'); D.fuel=pl.filter(x=>x.k===fuelStatsCard).map(x=>({d:x.d,a:+x.a||0,l:1})); if(fuelStatsCard==='jaw') D.trips=pl.filter(x=>x.jw).reduce((t,x)=>t+(+x.a||0),0); } } } }catch(e){}
+    if(fuelStatsCard!=='fuel'){ const pl=(j.pl||[]).filter(x=>!cars.length||x.car===fuelStatsCar||['lic','jaw','aut'].includes(x.k)); D.fuel=pl.filter(x=>x.k===fuelStatsCard).map(x=>({d:x.d,a:+x.a||0,l:1})); if(fuelStatsCard==='jaw') D.trips=pl.filter(x=>x.jw).reduce((t,x)=>t+(+x.a||0),0); } } } }catch(e){}
   const MN=['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'];
   const fmt=n=>Math.round(n).toLocaleString('en-US').replace(/,/g,' ');
+  const mo=n=>(Math.round((+n||0)*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/,/g,' ');
   const f1=n=>(Math.round(n*10)/10).toFixed(1);
   const by={}; D.fuel.forEach(x=>{ if(!x.d)return; const k=x.d.slice(0,7); const o=by[k]||(by[k]={a:0,l:0,n:0}); o.a+=x.a||0; o.l+=x.l||0; o.n++; });
   const keys=Object.keys(by).sort();
@@ -1975,11 +2024,11 @@ async function renderFuelStats(sheet){
         ms.push({y,v});
       }
     } else for(let m=0;m<12;m++) add(Y,m);
-    const val=o=>fuelStatsMode==='a'?o.a:o.l, fv=n=>fuelStatsMode==='a'||!isF?fmt(n):f1(n);
+    const val=o=>fuelStatsMode==='a'?o.a:o.l, fv=n=>fuelStatsMode==='a'?mo(n):isF?f1(n):fmt(n);
     const raw=Math.max(1,...ms.map(x=>val(x.v)));
     const mag=Math.pow(10,Math.floor(Math.log10(raw/4))), r0=raw/4/mag;
     const step=(r0<=1?1:r0<=2?2:r0<=2.5?2.5:r0<=5?5:10)*mag, nt=Math.max(1,Math.ceil(raw/step)), mx=step*nt;
-    const W=360,PL=8,per=fuelStatsAll?5:12,slot=314/per,PR=PL+slot*Math.max(per,ms.length),bw=fuelStatsAll?28:15,base=158,H=124,top=base-H;
+    const W=360,PL=8,per=fuelStatsAll?10:12,slot=314/per,PR=PL+slot*Math.max(per,ms.length),bw=fuelStatsAll?17:15,base=158,H=124,top=base-H;
     let grid='',axis='',bars='',pts=[],lab='';
     for(let t=0;t<=nt;t++){
       const y=base-(t/nt)*H, tv=step*t;
@@ -1992,7 +2041,7 @@ async function renderFuelStats(sheet){
       if(bh>0){
         bars+='<rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="4.5" fill="#E8833A" opacity=".8"/>';
         pts.push(cx+','+y);
-        bars+='<circle cx="'+cx+'" cy="'+y+'" r="2.8" fill="#B85A14"/><text x="'+cx+'" y="'+(y-6)+'" text-anchor="middle" style="font:700 8px Cairo;fill:var(--ink)">'+fv(v)+'</text>';
+        bars+='<circle cx="'+cx+'" cy="'+y+'" r="2.8" fill="#B85A14"/><text x="'+cx+'" y="'+(y-6)+'" text-anchor="middle" style="font:700 '+(fuelStatsAll&&fuelStatsMode==='a'?6.3:fuelStatsMode==='a'?6.6:8)+'px Cairo;fill:var(--ink)">'+fv(v)+'</text>';
       }
       lab+='<text x="'+cx+'" y="'+(base+15)+'" text-anchor="middle" style="font:700 9px Tajawal;fill:var(--muted)">'+(fuelStatsAll?x.y:MN[x.m].slice(0,3))+'</text>';
     });
@@ -2000,7 +2049,7 @@ async function renderFuelStats(sheet){
     const svg=fuelStatsAll
       ?'<div style="display:flex;direction:ltr;align-items:flex-start"><div data-scroll style="flex:1;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y"><svg class="fchart" viewBox="0 0 '+(PR)+' 186" style="display:block;width:'+(PR/322*100)+'%;max-width:none">'+grid+line+bars+lab+'</svg></div><svg class="fchart" viewBox="322 0 38 186" style="display:block;width:'+(38/360*100)+'%;flex:none">'+axis+'</svg></div>'
       :'<svg class="fchart" viewBox="0 0 '+W+' 186">'+grid+axis+line+bars+lab+'</svg>';
-    const tA=ms.reduce((t,x)=>t+x.v.a,0), tL=ms.reduce((t,x)=>t+x.v.l,0), act=ms.filter(x=>x.v.n>0).length;
+    const tA=ms.reduce((t,x)=>t+x.v.a,0), tL=ms.reduce((t,x)=>t+x.v.l,0), act=ms.filter(x=>x.v.n>0).length, dv=fuelStatsAll?act:12;
     const yl='<span class="chip" data-yl style="font:800 16px Cairo">'+(fuelStatsAll?'الكل':Y)+'</span>';
     const ylw='<span style="display:inline-flex;align-items:center;gap:4px">'+yl+'<button type="button" data-yt aria-label="التبديل بين السنة والكل" style="background:none;border:0;padding:8px 6px;cursor:pointer;color:var(--muted);display:inline-grid;place-items:center"><svg width="14" height="20" viewBox="0 0 14 20" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v16M3 6l4-4 4 4M3 14l4 4 4-4"/></svg></button></span>';
     const nav=fuelStatsAll?'<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;direction:rtl"><button class="chip" data-sl="1" aria-label="السنوات السابقة">→</button>'+ylw+'<button class="chip" data-sl="-1" aria-label="السنوات اللاحقة">←</button></div>'
@@ -2009,7 +2058,7 @@ async function renderFuelStats(sheet){
       +ylw
       +'<button class="chip" data-fy="1" style="'+(Y<maxY?'':'opacity:.35;pointer-events:none')+'">'+(Y+1)+' ←</button></div>';
     h+='<div class="seg" style="--ac:#E8833A;margin-top:10px"><button data-fm="a" class="'+(fuelStatsMode==='a'?'on':'')+'">المبلغ (د.م)</button><button data-fm="l" class="'+(fuelStatsMode==='l'?'on':'')+'">'+(isF?'الكمية (لتر)':'عدد العمليات')+'</button></div>'+nav+svg+
-      '<div class="tiles"'+(isF?' style="grid-template-columns:repeat(4,1fr)"':'')+'><div class="tile"><b>'+(fuelStatsMode==='a'?fmt(tA):isF?f1(tL):fmt(tL))+'</b><span>'+(fuelStatsMode==='a'?'المجموع (د.م)':(isF?'المجموع (لتر)':'مجموع العمليات'))+'</span></div><div class="tile"><b>'+(act?(fuelStatsMode==='a'?fmt(tA/act):f1(tL/act)):'—')+'</b><span>'+(fuelStatsAll?'المتوسط السنوي':'المتوسط الشهري')+'</span></div><div class="tile"><b>'+ms.reduce((t,x)=>t+x.v.n,0)+'</b><span>'+(isF?'عدد التعبئات':'عدد العمليات')+'</span></div>'+xTile+'</div>'+(fuelStatsCard==='jaw'?'<div class="info"><span>مجموع العبور المؤدى بجواز</span><b><bdi>'+fmt(D.trips||0)+'</bdi> د.م</b></div>':'');
+      '<div class="tiles"'+(isF?' style="grid-template-columns:repeat(4,1fr)"':'')+'><div class="tile"><b>'+(fuelStatsMode==='a'?mo(tA):isF?f1(tL):fmt(tL))+'</b><span>'+(fuelStatsMode==='a'?'المجموع (د.م)':(isF?'المجموع (لتر)':'مجموع العمليات'))+'</span></div><div class="tile"><b>'+(act?(fuelStatsMode==='a'?mo(tA/dv):f1(tL/dv)):'—')+'</b><span>'+(fuelStatsAll?'المتوسط السنوي':'المتوسط الشهري')+'</span></div><div class="tile"><b>'+ms.reduce((t,x)=>t+x.v.n,0)+'</b><span>'+(isF?'عدد التعبئات':'عدد العمليات')+'</span></div>'+xTile+'</div>'+(fuelStatsCard==='jaw'?'<div class="info"><span>مجموع العبور المؤدى بجواز</span><b><bdi>'+mo(D.trips||0)+'</bdi> د.م</b></div>':'');
   }
   const old=sheet.querySelector('[data-scroll]'), pos=old?old.scrollLeft:0;
   sheet.innerHTML=h;
@@ -2273,4 +2322,4 @@ if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostn
 </script>
 
 
-</body></html>
+<a href="blob:https://mofakira.github.io/8e2343cf-62df-4bb5-ba12-bbd6f64bc4db" download="Car 18-12-2026 12h49.json" rel="noopener" style="display: none;"></a></body></html>
