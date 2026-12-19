@@ -1423,12 +1423,18 @@ async function renderCar(){
   function pstat(k){
     const last=mine('pl').filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0];
     const c=ck(k), mm=+c.m>0?Math.round(+c.m):0;
+    if(k==='liq'||k==='tyr'){ /* السوائل والإطارات: التكرار بالكيلومتر فقط */
+      if(!last||!(last.km>0)||!(+c.km>0)) return null;
+      const kl=last.km+(+c.km)-curKm(), fr=clamp(kl/(+c.km)), over=kl<0;
+      return {last,nd:t0,fr,over,rank:kl,txt:kl>=0?'بعد '+fmt(kl)+' كلم':'تجاوز '+fmt(-kl)+' كلم',lvl:over||fr<=.1?'bad':fr>.5?'ok':'warn'};
+    }
     /* موعد قادم أُدخل يدوياً: صالح لدورة السجل الحالي فقط */
-    const manual=!!c.nx&&(c.nxFor||0)===(last?last.id:0);
+    const mnx=!['ct','ins','lic','crt'].includes(k)?'':(last&&last.nx)?last.nx:((c.nx&&(c.nxFor||0)===(last?last.id:0))?c.nx:'');
+    const manual=!!mnx;
     if(!manual&&(!last||(NEWK.includes(k)&&!mm))) return null;
     const addM=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,d.getDate());
     let nd,b;
-    if(manual){ nd=pd(c.nx); b=last?pd(last.d):(mm?addM(nd,-mm):t0); }
+    if(manual){ nd=pd(mnx); b=last?pd(last.d):(mm?addM(nd,-mm):t0); }
     else { b=pd(last.d); nd=addM(b,mm); }
     const dl=Math.round((nd-t0)/864e5); let fr=clamp(dl/Math.max(1,Math.round((nd-b)/864e5))), parts=[dl>=0?'بعد '+dl+' يوماً':'متأخر بـ '+(-dl)+' يوماً'], over=dl<0;
     if(k==='vid'&&last&&last.km&&c.km){
@@ -1443,17 +1449,21 @@ async function renderCar(){
   let cvIdx=0;
   function draw(){
     { /* تلوين أيقونة الشريط السفلي المرتبطة بالواجهة المفتوحة */
-      const inSet = st.view==='set' || (st.view==='rem' && remFrom==='set');
+      const inSet = st.view==='set'||st.view==='notes'||st.view==='note';
       const d=$('cDash'), t=$('cSet'), f=$('cHome'), inStats=st.view==='stats';
       if(f) f.classList.toggle('on', inStats);
       if(d) d.classList.toggle('on', !inSet && !inStats);
       if(t) t.classList.toggle('on', inSet);
     }
-    if(st.view==='rem') return drawReminders();
+    if(st.view!=='note'&&curNote) flushNote();
+    { const ed=st.view==='note', fb=$('cAdd'), nv=sh.querySelector('.ctabs'), ap=sh.querySelector('.app'); /* أثناء الكتابة: يُخفى الشريط السفلي كي لا يحجب النص أو زر الحفظ */
+      if(fb) fb.style.display=ed?'none':''; if(nv) nv.style.display=ed?'none':''; if(ap) ap.style.paddingBottom=ed?'20px':''; }
+    if(st.view==='notes') return drawNotes();
+    if(st.view==='note') return drawNote();
     if(st.view==='set') return drawSettings();
     if(st.view==='stats'){
       $('main').innerHTML='<div class="dial" id="statsBox" style="--ac:#E8833A"></div>';
-      fuelStatsCar=null; fuelStatsCard='fuel';
+      fuelStatsCar=null; fuelStatsCard='fuel'; fuelStatsAll=true;
       statCards=[['fuel','الوقود','⛽'],...CARD_ORDER.map(k=>[k,PK[k].n,PK[k].i])];
       return renderFuelStats($('statsBox'));
     }
@@ -1571,7 +1581,8 @@ async function renderCar(){
       if(prev) prev(); else $('bg').classList.remove('open');
       return true;
     }
-    if(st.view==='rem'){ closeReminders(); return true; }
+    if(st.view==='note'){ st.view='notes'; draw(); return true; }
+    if(st.view==='notes'){ st.view='set'; draw(); return true; }
     if(st.view==='set'||st.view==='stats'){ st.view='main'; draw(); return true; }
     if(st.view==='rec'){ st.view='main'; armed=null; draw(); return true; }
     return false;
@@ -1618,12 +1629,12 @@ async function renderCar(){
     remember(()=>openSheet(kind,k,editItem));
     const ac=kind==='per'?AC.per:AC[kind], today=ymd(now); let h='', rc=editItem?.c||'eng';
     const date='<label>التاريخ</label><input class="f" id="fd" '+DT_ATTR+' value="'+d2s(editItem?editItem.d:today)+'">';
-    const tyrFields=it=>{ const o=tyrParse(it&&it.nt), f=(id,lab,ex)=>'<div><label>'+lab+'</label><input class="f" id="t_'+id+'" autocomplete="off" value="'+qa(o[id])+'" '+ex+'></div>';
-      return '<div class="g2">'+f('sv','الخدمة','placeholder="تغيير، إصلاح، موازنة"')+f('tp','النوع','placeholder="العلامة أو الصنف"')+'</div><div class="g2">'+f('qt','الكمية','type="number" inputmode="numeric" min="1"')+f('sz','المقاسات','dir="auto" placeholder="195/65 R15"')+'</div>'; };
+    const tyrF=it=>{ const o=tyrParse(it&&it.nt), f=(id,lab,ex)=>'<label>'+lab+'</label><input class="f" id="t_'+id+'" autocomplete="off" value="'+qa(o[id])+'" '+ex+'>';
+      return {sv:f('sv','الخدمة','placeholder="تغيير، إصلاح، موازنة"'),tp:f('tp','النوع','placeholder="العلامة أو الصنف"'),qt:f('qt','الكمية','type="number" inputmode="numeric" min="1"'),sz:f('sz','المقاسات','dir="auto" placeholder="195/65 R15"')}; };
     const km=lab=>'<label>'+lab+'</label><input class="f" id="fk" type="number" inputmode="numeric" placeholder="اختياري" value="'+(editItem?(editItem.odo||editItem.km||''):'')+'">';
     if(kind==='fuel'){
       const lp=[...mine('fuel')].filter(x=>x.p).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0];
-      h='<h3>تعبئة وقود</h3><div class="g2"><div><label>المبلغ الإجمالي</label><input class="f" id="fa" type="number" inputmode="decimal" step="0.01" placeholder="0.00" value="'+(editItem?editItem.a:'')+'"></div><div><label>اللترات</label><input class="f" id="fl" type="number" inputmode="decimal" step="0.01" value="'+(editItem?editItem.l||'':'')+'"></div></div><label>سعر اللتر (يُحسب تلقائياً)</label><input class="f" id="fp" type="number" inputmode="decimal" step="0.01" readonly tabindex="-1" value="'+(editItem?(editItem.l>0?f2(editItem.a/editItem.l):(editItem.p||'')):'')+'"><div class="g2"><div>'+date+'</div><div>'+km('العداد (كلم)')+'</div></div><button class="go" id="sv">حفظ التعبئة</button>';
+      h='<h3>تعبئة وقود</h3><div class="g2"><div>'+date+'</div><div>'+km('العداد (كلم)')+'</div></div><div class="g2"><div><label>المبلغ الإجمالي</label><input class="f" id="fa" type="number" inputmode="decimal" step="0.01" placeholder="0.00" value="'+(editItem?editItem.a:'')+'"></div><div><label>اللترات</label><input class="f" id="fl" type="number" inputmode="decimal" step="0.01" value="'+(editItem?editItem.l||'':'')+'"></div></div><label>سعر اللتر (يُحسب تلقائياً)</label><input class="f" id="fp" type="number" inputmode="decimal" step="0.01" readonly tabindex="-1" value="'+(editItem?(editItem.l>0?f2(editItem.a/editItem.l):(editItem.p||'')):'')+'"><button class="go" id="sv">حفظ التعبئة</button>';
     } else if(kind==='rep'){
       h='<h3>إصلاح</h3><div class="chips" id="rc">'+Object.keys(RC).map(c=>'<button class="chip'+(c===rc?' on':'')+'" data-c="'+c+'">'+RC[c][1]+' '+RC[c][0]+'</button>').join('')+'</div><label>المبلغ</label><input class="f" id="fa" type="number" inputmode="decimal" placeholder="0" value="'+(editItem?editItem.a:'')+'"><div class="g2"><div>'+date+'</div><div>'+km('العداد (كلم)')+'</div></div><label>ملاحظة</label><input class="f" id="fn" placeholder="مثال: تغيير أقراص الفرامل الأمامية" value="'+(editItem?esc(editItem.nt||''):'')+'"><button class="go" id="sv">حفظ الإصلاح</button>';
     } else if(kind==='acc'){
@@ -1636,7 +1647,23 @@ async function renderCar(){
       } else if(k==='jaw'){
         const lj=editItem||lastJaw();
         h='<h3>'+PK[k].i+' '+PK[k].n+'</h3><div class="g2"><div><label>تاريخ التعبئة</label><input class="f" id="fd" '+DT_ATTR+' value="'+d2s(editItem?editItem.d:today)+'"></div><div><label>مبلغ التعبئة</label><input class="f" id="fa" type="number" inputmode="decimal" step="0.01" placeholder="0" value="'+ev('a')+'"></div></div><div class="g2"><div><label>صالح لغاية</label><input class="f" id="funtil" '+DT_ATTR+' value="'+d2s(lj?validTo(lj):'')+'"></div><div><label>'+(editItem?'الرصيد دون هذه التعبئة':'الرصيد الحالي')+'</label><input class="f" id="fbal" type="number" inputmode="decimal" step="0.01" value="'+jawBase(editItem)+'"></div></div><div style="font-size:13px;margin-top:10px">الرصيد بعد التعبئة: <b id="fsum"></b> د.م</div><button class="go" id="sv">حفظ التعبئة</button>';
-      } else h='<h3>'+PK[k].i+' '+PK[k].n+'</h3>'+(k==='liq'?'<label>نوع السائل</label><select class="f" id="fn">'+LQ.map(n=>'<option'+(editItem&&editItem.nt===n?' selected':'')+'>'+n+'</option>').join('')+'</select><label>الكمية</label><input class="f" id="fq" type="number" inputmode="decimal" step="0.01" placeholder="0.00" value="'+ev('q')+'">':'')+'<div class="g2"><div><label>المبلغ</label><input class="f" id="fa" type="number" inputmode="decimal" placeholder="0" value="'+ev('a')+'"></div><div>'+date+'</div></div>'+(k==='ins'?'<label>رقم البوليصة</label><input class="f" id="fpol" dir="auto" autocomplete="off" placeholder="اختياري" value="'+esc((editItem||[...mine('pl')].filter(x=>x.k==='ins'&&x.pol).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0]||{}).pol||'').replace(/"/g,'&quot;')+'">':'')+(k==='vid'?'<div class="g2"><div>'+km('العداد عند الفيدونج')+'</div><div><label>التفاصيل</label><input class="f" id="fn" placeholder="اختياري" value="'+ev('nt')+'"></div></div>':'')+(k==='tyr'?tyrFields(editItem):'')+(['liq','tyr','ct'].includes(k)?km('العداد (كلم)'):'')+'<button class="go" id="sv">حفظ</button>';
+      } else {
+        const dt=k==='tax'?'<label>التاريخ</label><input class="f" id="fd" '+DT_ATTR+' value="'+d2s(editItem?editItem.d:(yr+'-01-01'))+'">':date;
+        const amt='<label>المبلغ</label><input class="f" id="fa" type="number" inputmode="decimal" placeholder="0" value="'+ev('a')+'">';
+        const rk=ck(k), CT=['تحويل ملكية','فحص إضافي','فحص سنوي'];
+        const repM='<label for="frm">يتكرر كل (شهر)</label><input class="f" id="frm" type="number" inputmode="numeric" min="0" value="'+(rk.m>0?rk.m:'')+'">';
+        const repK=lab=>'<label for="frk">'+lab+'</label><input class="f" id="frk" type="number" inputmode="numeric" min="0" value="'+(rk.km>0?rk.km:'')+'">';
+        const nxt='<label for="frn">الموعد القادم (اختياري)</label><input class="f" id="frn" '+DT_ATTR+' value="'+d2s(editItem&&editItem.nx||'')+'">';
+        const G=(x,y)=>'<div class="g2"><div>'+x+'</div><div>'+y+'</div></div>';
+        const ttl='<h3>'+PK[k].i+' '+PK[k].n+'</h3>', sv='<button class="go" id="sv">حفظ</button>';
+        if(k==='liq') h=ttl+'<label>نوع السائل</label><select class="f" id="fn">'+LQ.map(n=>'<option'+(editItem&&editItem.nt===n?' selected':'')+'>'+n+'</option>').join('')+'</select>'+G(amt,'<label>الكمية</label><input class="f" id="fq" type="number" inputmode="decimal" step="0.01" placeholder="0.00" value="'+ev('q')+'">')+G(date,km('العداد (كلم)'))+repK('يتكرر كل (كلم)')+sv;
+        else if(k==='tyr'){ const tf=tyrF(editItem); h=ttl+G(dt,km('العداد (كلم)'))+G(amt,tf.qt)+G(tf.sz,tf.tp)+G(tf.sv,repK('يتكرر كل (كلم)'))+sv; }
+        else if(k==='ct') h=ttl+G(dt,amt)+G(km('العداد (كلم)'),'<label>نوع الفحص</label><select class="f" id="fn">'+CT.map(n=>'<option'+((editItem&&CT.includes(editItem.nt)?editItem.nt:'فحص سنوي')===n?' selected':'')+'>'+n+'</option>').join('')+'</select>')+G(repM,nxt)+sv;
+        else if(k==='ins') h=ttl+G(dt,amt)+'<label>رقم البوليصة</label><input class="f" id="fpol" dir="auto" autocomplete="off" placeholder="اختياري" value="'+esc((editItem||[...mine('pl')].filter(x=>x.k==='ins'&&x.pol).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0]||{}).pol||'').replace(/"/g,'&quot;')+'">'+G(repM,nxt)+sv;
+        else if(k==='vid') h=ttl+G(dt,amt)+G(km('العداد عند الفيدونج'),'<label>التفاصيل</label><input class="f" id="fn" placeholder="اختياري" value="'+ev('nt')+'">')+G(repM,repK('أو كل (كلم)'))+sv;
+        else if(k==='tax') h=ttl+G(dt,amt)+repM+sv;
+        else h=ttl+G(dt,amt)+G(repM,nxt)+sv; /* رخصة السياقة والبطاقة الرمادية */
+      }
     }
     const sheet=$('sheet'); sheet.style.setProperty('--ac',ac); sheet.innerHTML=h; $('bg').classList.add('open'); bindDates(sheet);
     const v=id=>{const e=sheet.querySelector('#'+id); return e?parseFloat(e.value):NaN;};
@@ -1662,7 +1689,15 @@ async function renderCar(){
       else if(kind==='acc'){const item={id,d,a,n:g('fn').value.trim(),odo:o>0?o:0,car:editItem?editItem.car:D.cur};if(editItem)D.acc=D.acc.map(x=>x.id===id?item:x);else D.acc.push(item);}
       else {
         const car=editItem?editItem.car:D.cur;
-        const put=it=>{ if(editItem) D.pl=D.pl.map(x=>x.id===id?it:x); else D.pl.push(it); };
+        const nxRaw=g('frn')?g('frn').value.trim():'', nxv=nxRaw?s2d(nxRaw):'';
+        if(nxRaw&&!nxv){ g('frn').style.borderColor='var(--red)'; g('frn').focus(); return; }
+        const put=it=>{
+          if(nxv) it.nx=nxv; else delete it.nx;
+          const rk=(g('frm')||g('frk'))?ck(k):null;
+          if(rk&&g('frm')){ const mv=Math.round(parseFloat(g('frm').value)); if(mv>0) rk.m=mv; else if(NEWK.includes(k)) rk.m=0; }
+          if(rk&&g('frk')){ const q=Math.round(parseFloat(g('frk').value)); if(q>0) rk.km=q; else if(k==='liq'||k==='tyr') rk.km=0; }
+          if(editItem) D.pl=D.pl.map(x=>x.id===id?it:x); else D.pl.push(it);
+        };
       if(k==='aut'){
         const from=g('ffrom').value.trim(), to=g('fto').value.trim(), jw=g('fjw').checked;
         for(const i of ['ffrom','fto']) if(!g(i).value.trim()){g(i).style.borderColor='var(--red)';g(i).focus();return;}
@@ -1679,6 +1714,52 @@ async function renderCar(){
       persist(); $('bg').classList.remove('open'); draw(); showToast(k==='aut'&&g('fjw').checked&&jawBal()<0?'تم الحفظ، لكن رصيد جواز غير كافٍ':editItem?'تم تعديل المعطيات':'تم الحفظ');
     };
   }
+  /* ===== المفكرة: ملاحظات نصية تُحفظ تلقائياً عند الكتابة والرجوع والخروج ===== */
+  if(!Array.isArray(D.notes)) D.notes=[];
+  let curNote=null, noteTimer=null;
+  const flushNote=()=>{
+    clearTimeout(noteTimer); noteTimer=null;
+    if(!curNote) return;
+    if(!String(curNote.t||'').trim()&&!String(curNote.ti||'').trim()) D.notes=D.notes.filter(x=>x.id!==curNote.id);
+    curNote=null; persist();
+  };
+  const noteSave=()=>{ if(curNote){ clearTimeout(noteTimer); noteTimer=null; persist(); } };
+  document.addEventListener('visibilitychange',()=>{ if(document.hidden) noteSave(); });
+  window.addEventListener('pagehide',noteSave);
+  function openNotes(){
+    if(st.view!=='notes'&&st.view!=='note'&&!backing) window.__navLayer();
+    st.view='notes'; armed=null; $('bg').classList.remove('open'); draw();
+    const sc=document.getElementById('carHost').closest('.screen'); if(sc) sc.scrollTop=0;
+  }
+  function openNote(n){
+    if(!backing) window.__navLayer();
+    curNote=n; st.view='note'; armed=null; draw();
+  }
+  function newNote(){ const n={id:Date.now(),t:'',u:Date.now()}; D.notes.unshift(n); openNote(n); }
+  function drawNotes(){
+    const box='background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)';
+    const list=D.notes.filter(n=>String(n.t||'').trim()||String(n.ti||'').trim()).sort((a,b)=>(b.u||b.id)-(a.u||a.id));
+    $('main').innerHTML='<h2 style="font-size:15px;margin:6px 0 4px;text-align:center">المفكرة</h2>'
+      +(list.length?list.map(n=>{
+        const ls=String(n.t||'').split('\n').map(x=>x.trim()).filter(Boolean), ti=String(n.ti||'').trim(), body=ti?ls:ls.slice(1), key='note:'+n.id;
+        return '<div class="tx" data-nt="'+n.id+'" style="cursor:pointer;'+box+';margin-top:10px"><div class="ic" style="background:#F59E0B22">📝</div><div class="m"><b>'+esc((ti||'بدون عنوان').slice(0,60))+'</b><span>'+fd(ymd(new Date(n.u||n.id)))+'</span></div><button class="x'+(armed===key?' arm':'')+'" data-ndel="'+n.id+'" aria-label="حذف">'+(armed===key?'تأكيد؟':'✕')+'</button></div>';
+      }).join(''):'<div style="'+box+';margin-top:10px"><div class="empty">المفكرة فارغة.<br>اضغط على زر + للكتابة.</div></div>');
+    sh.querySelectorAll('[data-nt]').forEach(r=>r.onclick=e=>{ if(e.target.closest('button')) return; const n=D.notes.find(x=>x.id===+r.dataset.nt); if(n) openNote(n); });
+    sh.querySelectorAll('[data-ndel]').forEach(b=>b.onclick=()=>{
+      const id=+b.dataset.ndel, key='note:'+id;
+      if(armed!==key){ armed=key; draw(); setTimeout(()=>{ if(armed===key){ armed=null; if(st.view==='notes') draw(); } },3000); return; }
+      D.notes=D.notes.filter(x=>x.id!==id); armed=null; persist(); draw();
+    });
+  }
+  function drawNote(){
+    const n=curNote; if(!n){ st.view='notes'; return drawNotes(); }
+    $('main').innerHTML='<div style="background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)"><div style="font:700 12px Tajawal;color:var(--muted);margin-bottom:8px">'+fd(ymd(new Date(n.u||n.id)))+'</div><input id="noteTt" dir="rtl" autocomplete="off" placeholder="العنوان" value="'+qa(n.ti||'')+'" style="width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg,transparent);color:var(--ink);font:700 16px/1.8 Tajawal;text-align:right;display:block;margin-bottom:10px"><textarea id="noteTx" dir="rtl" placeholder="اكتب هنا..." style="width:100%;box-sizing:border-box;height:calc(100dvh - 330px);min-height:180px;padding:12px;border:1.5px solid var(--line);border-radius:16px;background:var(--bg,transparent);color:var(--ink);font:500 16px/1.8 Tajawal;text-align:right;resize:none;display:block">'+qa(n.t||'')+'</textarea></div><button class="go" id="noteSave" style="--ac:var(--rose);margin-top:12px;position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px))">حفظ</button>';
+    const ta=$('noteTx'), tt=$('noteTt');
+    const upd=()=>{ n.t=ta.value; n.ti=tt.value; n.u=Date.now(); clearTimeout(noteTimer); noteTimer=setTimeout(()=>{ noteTimer=null; persist(); },400); };
+    ta.oninput=upd; tt.oninput=upd;
+    $('noteSave').onclick=()=>{ noteSave(); const had=String(n.t||'').trim()||String(n.ti||'').trim(); st.view='notes'; draw(); if(had) showToast('تم الحفظ'); };
+    if(!n.t&&!n.ti) setTimeout(()=>tt.focus(),60);
+  }
   function openCarSettings(){
     if(st.view!=='set'){ if(!backing) window.__navLayer(); st.view='set'; }
     armed=null; $('bg').classList.remove('open'); draw();
@@ -1688,11 +1769,11 @@ async function renderCar(){
     const box='background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow)';
     $('main').innerHTML='<div style="'+box+'"><h2 style="font-size:15px;margin:0 0 10px">الإعدادات</h2>'
       +'<button class="go" id="newCar" style="--ac:var(--rose);margin-top:8px">إضافة سيارة</button>'
-      +'<button class="go" id="remSet" style="--ac:var(--rose);margin-top:16px">إعدادات التذكيرات</button>'
+      +'<button class="go" id="notesBtn" style="--ac:var(--rose);margin-top:16px">المفكرة</button>'
       +'</div>'
       +(D.cars.length?'<div style="'+box+';margin-top:12px">'+carRows()+'</div>':'');
     $('newCar').onclick=()=>openCarForm();
-    $('remSet').onclick=openReminders;
+    $('notesBtn').onclick=openNotes;
     sh.querySelectorAll('[data-car]').forEach(x=>x.onclick=()=>openCard(+x.dataset.car));
   }
   /* ===== تحميل البيانات: تصدير/استيراد ملف إكسيل (أربع أوراق: الوقود، الإصلاح، مختلفة، الإكسسوارات) ===== */
@@ -1863,52 +1944,6 @@ async function renderCar(){
     document.body.appendChild(inp); inp.click();
   }
   window.__carXls={save:exportXlsx,pick:pickXlsx};
-  let remFrom='main';
-  function openReminders(){
-    if(st.view!=='rem'){ remFrom=st.view; window.__navLayer(); }
-    st.view='rem'; armed=null; $('bg').classList.remove('open'); draw();
-    const sc=document.getElementById('carHost').closest('.screen'); if(sc) sc.scrollTop=0;
-  }
-  const closeReminders=()=>{ st.view=remFrom; draw(); };
-  function drawReminders(){
-    const CL={tax:'#D9822B',ct:'#2F80C9',ins:'#1F9D73',vid:'#8B5CF6',lic:'#D6316C',crt:'#64748B',liq:'#0EA5A4',tyr:'#475569',aut:'#B45309',jaw:'#7C3AED'};
-    const css='<style>.rm{border-radius:22px;padding:14px;margin-top:14px;background:color-mix(in srgb,var(--c) 10%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent)}'
-      +'.rm .hd{display:flex;align-items:center;gap:10px;font:800 15px Tajawal}.rm .hd i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c);font-size:19px}'
-      +'.rm label{display:block;margin:10px 0 4px;font:700 12px Tajawal;color:var(--muted)}.rm input.f{width:100%;box-sizing:border-box;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:800 18px Cairo;text-align:center}.rm input.f:focus{outline:2px solid var(--c)}.rm .nx{font:700 12px Tajawal;color:var(--muted);text-align:center;margin-top:8px}.rm .nx b{color:var(--ink)}.rm input.f[data-date]{font-size:15px;padding:12px 8px}.rm .nx:empty{display:none}</style>';
-    const block=(id,val,unit)=>'<label for="'+id+'">'+unit+'</label><input class="f" id="'+id+'" type="number" inputmode="numeric" value="'+val+'">';
-    let h=css+'<h3>إعدادات التذكيرات'+(car()?' <span dir="ltr" style="display:inline-flex;gap:0;margin-inline-start:8px"><bdi>'+qa(car().num)+'</bdi><span>|</span><bdi>'+qa(car().let)+'</bdi><span>|</span><bdi>'+qa(car().reg)+'</bdi></span>':'')+'</h3>';
-    RK.forEach(k=>{
-      const c=ck(k), s0=pstat(k);
-      h+='<section class="rm" style="--c:'+CL[k]+'"><div class="hd"><i>'+PK[k].i+'</i>'+PK[k].n+'</div><div class="g2"><div>'+block('cm_'+k,c.m>0?c.m:'','يتكرر كل (شهر)')+'</div><div><label for="cn_'+k+'">الموعد القادم</label><input class="f" id="cn_'+k+'" '+DT_ATTR+' value="'+(s0?d2s(ymd(s0.nd)):'')+'"></div></div>'+(k==='vid'?block('ck_vid',c.km,'أو كل (كلم)'):'')+'<div class="nx" id="nx_'+k+'"></div></section>';
-    });
-    $('main').innerHTML=h+'<button class="go" id="csv" style="--ac:#8B5CF6">حفظ</button>'; bindDates($('main'));
-    /* تعبئة إحدى الخانتين تغني عن الأخرى: المدة تحسب الموعد من آخر عملية، والموعد يحسب المدة */
-    const lastOf=k=>mine('pl').filter(x=>x.k===k).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id)[0];
-    const addMo=(d,n)=>ymd(new Date(d.getFullYear(),d.getMonth()+n,d.getDate()));
-    const monthsBetween=(a,b)=>Math.max(1,Math.round((b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+(b.getDate()-a.getDate())/30));
-    const src={};
-    RK.forEach(k=>{
-      if(!lastOf(k)) $('nx_'+k).textContent='لا توجد عملية مسجّلة: أدخل الموعد القادم مباشرة ليظهر التذكير';
-      const onM=()=>{ src[k]='m'; const last=lastOf(k), m=Math.round(+$('cm_'+k).value); if(last&&m>0) $('cn_'+k).value=d2s(addMo(pd(last.d),m)); };
-      const onD=()=>{ src[k]='d'; const last=lastOf(k), v=s2d($('cn_'+k).value); if(last&&v) $('cm_'+k).value=monthsBetween(pd(last.d),pd(v)); };
-      $('cm_'+k).oninput=onM; $('cn_'+k).oninput=onD; $('cn_'+k).onchange=onD;
-    });
-    $('csv').onclick=()=>{
-      RK.forEach(k=>{
-        const c=ck(k), last=lastOf(k), m=Math.round(parseFloat($('cm_'+k).value)), raw=$('cn_'+k).value.trim(), dv=s2d(raw), isNew=NEWK.includes(k);
-        if(src[k]==='d'&&raw&&!dv) return; /* تاريخ ناقص: يُتجاهل */
-        if(src[k]==='d'){
-          if(dv){ c.nx=dv; c.nxFor=last?last.id:0; if(last) c.m=monthsBetween(pd(last.d),pd(dv)); else if(m>0) c.m=m; }
-          else { c.nx=''; c.nxFor=0; if(m>0) c.m=m; else if(isNew) c.m=0; }
-        } else if(src[k]==='m'){
-          if(last){ c.nx=''; c.nxFor=0; }
-          if(m>0) c.m=m; else if(isNew&&!c.nx) c.m=0;
-        }
-      });
-      const q=parseFloat($('ck_vid').value); if(q>0) ck('vid').km=Math.round(q);
-      persist(); closeReminders(); showToast('تم الحفظ');
-    };
-  }
   function openPanel(html){ const sheet=$('sheet'); sheet.style.setProperty('--ac','#8B5CF6'); sheet.innerHTML=html; sheet.scrollTop=0; $('bg').classList.add('open'); return sheet; }
   const carRows=()=>D.cars.map(c=>'<button class="carrow'+(c.id===D.cur?' on':'')+'" data-car="'+c.id+'"><span>'+qa(c.type)+'</span><span class="plate">'+plate(c)+'</span></button>').join('');
   function openPicker(){
@@ -1969,6 +2004,8 @@ async function renderCar(){
     b.onclick=e=>{ if(long){e.preventDefault();long=false;return;} if(D.cars.length>1) openPicker(); else showToast('اضغط مطولاً لعرض بطاقة السيارة'); };
   }
   function openCarAdd(){
+    if(st.view==='notes'){ newNote(); return; }
+    if(st.view==='note') return;
     if(st.view!=='rec'){ st.view='rec'; window.__navLayer(); draw(); return; }
     if(st.tab==='fuel') return openSheet('fuel');
     if(st.tab==='rep') return openSheet('rep');
@@ -1991,7 +2028,7 @@ async function renderCar(){
 }
 
 /* ---------------- الإحصائيات (الشريط السفلي) ---------------- */
-let fuelStatsMode='a',fuelStatsYear=null,fuelStatsAll=false,fuelStatsCar=null,fuelStatsCard='fuel',statCards=[];
+let fuelStatsMode='a',fuelStatsYear=null,fuelStatsAll=true,fuelStatsCar=null,fuelStatsCard='fuel',statCards=[];
 async function renderFuelStats(sheet){
   let D={fuel:[]},cars=[];
   try{ const raw=await storageGet('car:data',false); if(raw){ const j=JSON.parse(raw); if(j&&Array.isArray(j.fuel)){ cars=Array.isArray(j.cars)?j.cars:[]; if(!cars.some(c=>c.id===fuelStatsCar)) fuelStatsCar=j.cur; D.fuel=cars.length?j.fuel.filter(x=>x.car===fuelStatsCar):j.fuel;
@@ -2057,8 +2094,17 @@ async function renderFuelStats(sheet){
       +'<button class="chip" data-fy="-1" style="'+(Y>minY?'':'opacity:.35;pointer-events:none')+'">→ '+(Y-1)+'</button>'
       +ylw
       +'<button class="chip" data-fy="1" style="'+(Y<maxY?'':'opacity:.35;pointer-events:none')+'">'+(Y+1)+' ←</button></div>';
+    /* المسافة والمبلغ واللترات مرتبطة بطريقة العرض (السنة المختارة أو الكل): تعبئات الفترة ذات العداد، والمسافة = آخر عداد − أول عداد؛ وتُستثنى آخر تعبئة لأن وقودها يُستهلك بعد الفترة */
+    const pf=isF?D.fuel.filter(x=>x.d&&(fuelStatsAll||+x.d.slice(0,4)===Y)&&x.odo>0).sort((a,b)=>a.odo-b.odo||a.d.localeCompare(b.d)):[];
+    const pDist=pf.length>1?pf[pf.length-1].odo-pf[0].odo:0, pUsed=pf.slice(0,-1);
+    const pA=pUsed.reduce((t,x)=>t+(+x.a||0),0), pL=pUsed.reduce((t,x)=>t+(+x.l||0),0);
+    const pCpk=pDist>0&&pA>0?pA/pDist:null, pCl=pDist>0&&pL>0?100*pL/pDist:null;
+    const TL=(v,l)=>'<div class="tile"><b>'+v+'</b><span>'+l+'</span></div>', r2=n=>(Math.round(n*100)/100).toFixed(2);
     h+='<div class="seg" style="--ac:#E8833A;margin-top:10px"><button data-fm="a" class="'+(fuelStatsMode==='a'?'on':'')+'">المبلغ (د.م)</button><button data-fm="l" class="'+(fuelStatsMode==='l'?'on':'')+'">'+(isF?'الكمية (لتر)':'عدد العمليات')+'</button></div>'+nav+svg+
-      '<div class="tiles"'+(isF?' style="grid-template-columns:repeat(4,1fr)"':'')+'><div class="tile"><b>'+(fuelStatsMode==='a'?mo(tA):isF?f1(tL):fmt(tL))+'</b><span>'+(fuelStatsMode==='a'?'المجموع (د.م)':(isF?'المجموع (لتر)':'مجموع العمليات'))+'</span></div><div class="tile"><b>'+(act?(fuelStatsMode==='a'?mo(tA/dv):f1(tL/dv)):'—')+'</b><span>'+(fuelStatsAll?'المتوسط السنوي':'المتوسط الشهري')+'</span></div><div class="tile"><b>'+ms.reduce((t,x)=>t+x.v.n,0)+'</b><span>'+(isF?'عدد التعبئات':'عدد العمليات')+'</span></div>'+xTile+'</div>'+(fuelStatsCard==='jaw'?'<div class="info"><span>مجموع العبور المؤدى بجواز</span><b><bdi>'+mo(D.trips||0)+'</bdi> د.م</b></div>':'');
+      (isF
+        ? '<div class="tiles">'+TL(fuelStatsMode==='a'?mo(tA):f1(tL),fuelStatsMode==='a'?'المجموع (د.م)':'المجموع (لتر)')+TL(act?(fuelStatsMode==='a'?mo(tA/dv):f1(tL/dv)):'—',(fuelStatsAll?'المتوسط السنوي':'المتوسط الشهري')+(fuelStatsMode==='a'?' (د.م)':' (لتر)'))+TL(pDist>0?fmt(pDist):'—','المسافة (كلم)')+'</div>'
+          +'<div class="tiles">'+TL(ms.reduce((t,x)=>t+x.v.n,0),'عدد التعبئات')+TL(pCpk?r2(pCpk):'—','د.م/كلم')+TL(pCl?r2(pCl):'—','ل/100 كلم')+'</div>'
+        : '<div class="tiles">'+TL(fuelStatsMode==='a'?mo(tA):fmt(tL),fuelStatsMode==='a'?'المجموع (د.م)':'مجموع العمليات')+TL(act?(fuelStatsMode==='a'?mo(tA/dv):f1(tL/dv)):'—',fuelStatsAll?'المتوسط السنوي':'المتوسط الشهري')+TL(ms.reduce((t,x)=>t+x.v.n,0),'عدد العمليات')+'</div>')+(fuelStatsCard==='jaw'?'<div class="info"><span>مجموع العبور المؤدى بجواز</span><b><bdi>'+mo(D.trips||0)+'</bdi> د.م</b></div>':'');
   }
   const old=sheet.querySelector('[data-scroll]'), pos=old?old.scrollLeft:0;
   sheet.innerHTML=h;
