@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" style="--sys-bottom: #151515; --app-height: 720.3333129882812px;" class=""><head>
+<html lang="ar" dir="rtl" style="--sys-bottom: #F7F1E7; --app-height: 720.3333129882812px;" class=""><head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
@@ -274,7 +274,12 @@ button.sy-row:active{background:rgba(var(--th-rgb,214,49,108),.06)}
 .sy-msg{min-height:18px;margin-top:6px;font-size:12.5px;font-weight:700;color:#D6316C}
 .sy-actions{display:flex;gap:10px;margin-top:4px}
 .sy-save,.sy-cancel{flex:1;padding:13px;border-radius:15px;border:0;font:800 14.5px 'Tajawal',sans-serif;cursor:pointer;transition:transform .15s ease}
-.sy-save{color:#fff;background:linear-gradient(135deg,var(--rose),#f28c28);box-shadow:0 8px 18px var(--rose-glow)}
+.sy-save{color:#fff;background:linear-gradient(135deg,var(--rose),var(--rose-dark));box-shadow:0 8px 18px var(--rose-glow)}
+.app-dlg{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.5)}
+.app-dlg form{width:100%;max-width:340px;box-sizing:border-box;background:var(--cream-2);color:var(--ink);border:1.5px solid var(--line);border-radius:24px;padding:20px;direction:rtl;text-align:right;box-shadow:0 18px 40px rgba(0,0,0,.3);font-family:'Tajawal',sans-serif}
+.app-dlg p{margin:0 0 14px;font-size:15px;font-weight:800;line-height:1.7;text-align:center}
+.app-dlg .sy-in{margin-bottom:12px}
+body.dark-mode .app-dlg form{background:var(--dark-card);color:var(--dark-text);border-color:var(--dark-line)}
 .sy-cancel{background:var(--cream);color:var(--muted);border:1.5px solid var(--line)}
 .sy-save:active,.sy-cancel:active{transform:scale(.97)}
 body.dark-mode .sy-head,body.dark-mode .sy-group{background:var(--dark-card);border-color:var(--dark-line);box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -307,7 +312,7 @@ body.dark-mode .sy-msg{color:#FF6FA3}
   apply();
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><meta name="theme-color" content="#151515"><meta name="msapplication-navbutton-color" content="#151515"></head>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script><meta name="theme-color" content="#F7F1E7"><meta name="msapplication-navbutton-color" content="#F7F1E7"></head>
 <body class="">
 <script>
 (function(){try{var d=localStorage.getItem('exam-app-dark-mode');if(d==='1'||d==='0'){var on=d==='1';document.documentElement.classList.toggle('dark-mode',on);document.body.classList.toggle('dark-mode',on);if(window.__syncSystemBars)window.__syncSystemBars(on);}}catch(e){}})();
@@ -320,8 +325,8 @@ body.dark-mode .sy-msg{color:#FF6FA3}
       <p>سجّل الدخول للمتابعة</p>
     </div>
     <form id="smartAuthForm" autocomplete="off">
-      <div class="smart-auth-group"><label for="smartAuthUser">اسم المستخدم</label><input id="smartAuthUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
-      <div class="smart-auth-group"><label for="smartAuthPin">القن السري</label><input id="smartAuthPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••"></div>
+      <div class="smart-auth-group" hidden><label for="smartAuthUser">اسم المستخدم</label><input id="smartAuthUser" type="text" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <div class="smart-auth-group"><label for="smartAuthPin">القن السري</label><input id="smartAuthPin" type="password" autocomplete="current-password" autocapitalize="none" placeholder="القن السري"></div>
       <button class="smart-auth-btn" type="submit">دخول</button>
       <button class="smart-auth-bio-btn" id="smartAuthBioBtn" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"></path><path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"></path><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"></path><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"></path><path d="M8.65 22c.21-.66.45-1.32.57-2"></path><path d="M14 13.12c0 2.38 0 6.38-1 8.88"></path><path d="M21.8 16c.2-2 .131-5.354 0-6"></path><path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2"></path></svg>الدخول بالبصمة</button>
       <div class="smart-auth-msg" id="smartAuthMsg" role="alert"></div>
@@ -473,6 +478,20 @@ body.dark-mode .sy-msg{color:#FF6FA3}
 <script>
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 function esc(s){ const d=document.createElement('div'); d.innerText = s==null?'':s; return d.innerHTML; }
+
+/* نافذة رسائل بتصميم التطبيق (بديلة عن نوافذ المتصفح) */
+function appDialog(text, opt={}){
+  return new Promise(resolve=>{
+    const d=document.createElement('div'); d.className='app-dlg'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true');
+    d.innerHTML='<form autocomplete="off"><p></p>'+(opt.password?'<input class="sy-in" type="password" aria-label="القن السري" placeholder="القن السري" autocomplete="off">':'')+'<div class="sy-actions"><button type="submit" class="sy-save">تأكيد</button>'+(opt.cancel?'<button type="button" class="sy-cancel">إلغاء</button>':'')+'</div></form>';
+    d.querySelector('p').textContent=text;
+    const input=d.querySelector('input'), done=v=>{ d.remove(); resolve(v); };
+    d.querySelector('form').onsubmit=e=>{ e.preventDefault(); done(input?input.value:true); };
+    const c=d.querySelector('.sy-cancel'); if(c) c.onclick=()=>done(null);
+    document.body.appendChild(d);
+    (input||d.querySelector('.sy-save')).focus();
+  });
+}
 
 function showToast(msg){
   const t=document.createElement('div');
@@ -676,6 +695,7 @@ async function storageSet(key, value, shared){
     try{ localStorage.setItem(lsKey(key,shared),value); result={key,value,shared}; }
     catch(e){ console.error('تعذر الحفظ في localStorage:',key,e); }
   }
+  if(key===APP_CFG.dataKey && window.__drive) window.__drive.changed();
   if(!result){if(!storageWarned){storageWarned=true;showToast('تنبيه: التخزين الدائم غير متاح هنا، سيتم حفظ البيانات لهذه الجلسة فقط.');}const store=shared?memStore.shared:memStore.personal;store[key]=value;result={key,value,shared};}
   // لا نحدّث «آخر تحديث» تلقائياً عند كل عملية تخزين داخلية (مثل عداد وقت فتح التطبيق).
   // يتم تحديثه صراحةً فقط عند تغيير/إضافة/حل/تحميل كما هو مطلوب.
@@ -1047,7 +1067,6 @@ async function renderAppSettings(){
   const appMark = ic.carCost;
   const K_CREDS = 'smart_notebook_credentials_v1';
   const readCreds = () => { try{ const c = JSON.parse(localStorage.getItem(K_CREDS)||'null'); if(c && c.username && c.pin) return c; }catch(e){} return {username:'admin', pin:'1234'}; };
-  const curUser = readCreds().username;
   app.innerHTML = `
   <div class="topbar">
     <button class="home-btn" id="goHome" title="الرئيسية">${ic.home}</button>
@@ -1081,24 +1100,39 @@ async function renderAppSettings(){
 
     <div class="st-section" style="--i:2">
       <div class="sy-group">
-        <button class="sy-row" id="settingsUserBtn" aria-expanded="false" aria-controls="syUserFold">
+        <button class="sy-row" id="settingsUserBtn" type="button" aria-expanded="false" aria-controls="syUserFold">
           <span class="sy-ic">${icUser}</span>
-          <span class="sy-txt"><b>إعدادات المستخدم</b><small>تغيير اسم المستخدم والقن السري</small></span>${icChev}
+          <span class="sy-txt"><b>تغيير إسم المستخدم</b><small>اختيار إسم جديد</small></span>${icChev}
         </button>
         <div class="sy-fold" id="syUserFold"><div>
           <form class="sy-form" id="syUserForm" autocomplete="off">
-            <label for="syUserName">اسم المستخدم</label>
-            <input class="sy-in" id="syUserName" type="text" value="${esc(curUser)}" autocomplete="off">
-            <label for="syPinCur">القن السري الحالي</label>
-            <input class="sy-in" id="syPinCur" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
-            <label for="syPinNew">القن السري الجديد (اختياري)</label>
-            <input class="sy-in" id="syPinNew" type="password" inputmode="numeric" autocomplete="off" placeholder="اتركه فارغاً للإبقاء على الحالي">
-            <label for="syPinNew2">تأكيد القن السري الجديد</label>
-            <input class="sy-in" id="syPinNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
-            <div class="sy-msg" id="syUserMsg" aria-live="polite"></div>
+            <label for="syUserName">إسم المستخدم الجديد</label>
+            <input class="sy-in" id="syUserName" type="password" autocomplete="off" autocapitalize="none">
+            <label for="syUserPin">القن السري الحالي</label>
+            <input class="sy-in" id="syUserPin" type="password" autocomplete="off" autocapitalize="none" placeholder="القن السري الحالي">
+            <div class="sy-msg" aria-live="polite"></div>
             <div class="sy-actions">
-              <button type="submit" class="sy-save">حفظ</button>
-              <button type="button" class="sy-cancel" id="syUserCancel">إلغاء</button>
+              <button type="submit" class="sy-save">تأكيد</button>
+              <button type="button" class="sy-cancel">إلغاء</button>
+            </div>
+          </form>
+        </div></div>
+        <button class="sy-row" id="settingsPinBtn" type="button" aria-expanded="false" aria-controls="syPinFold">
+          <span class="sy-ic">${icUser}</span>
+          <span class="sy-txt"><b>تغيير القن السري</b><small>أرقام وحروف بالعدد الذي تختاره</small></span>${icChev}
+        </button>
+        <div class="sy-fold" id="syPinFold"><div>
+          <form class="sy-form" id="syPinForm" autocomplete="off">
+            <label for="syPinCur">القن السري الحالي</label>
+            <input class="sy-in" id="syPinCur" type="password" autocomplete="off" autocapitalize="none" placeholder="القن السري الحالي">
+            <label for="syPinNew">القن السري الجديد</label>
+            <input class="sy-in" id="syPinNew" type="password" autocomplete="off" autocapitalize="none" placeholder="القن السري الجديد">
+            <label for="syPinNew2">تأكيد القن السري الجديد</label>
+            <input class="sy-in" id="syPinNew2" type="password" autocomplete="off" autocapitalize="none" placeholder="تأكيد القن السري الجديد">
+            <div class="sy-msg" aria-live="polite"></div>
+            <div class="sy-actions">
+              <button type="submit" class="sy-save">تأكيد</button>
+              <button type="button" class="sy-cancel">إلغاء</button>
             </div>
           </form>
         </div></div>
@@ -1139,6 +1173,32 @@ async function renderAppSettings(){
       </div>
     </div>
 
+    <div class="st-section" style="--i:3">
+      <div class="sy-group">
+        <button class="sy-row" id="settingsDriveBtn" type="button" aria-expanded="false" aria-controls="syDriveFold">
+          <span class="sy-ic">${I('<path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M9 15l3-3 3 3"/>')}</span>
+          <span class="sy-txt"><b>النسخ إلى Google Drive</b><small>إرسال ملف الإكسيل تلقائياً أو يدوياً</small></span>${icChev}
+        </button>
+        <div class="sy-fold" id="syDriveFold"><div>
+          <form class="sy-form" id="syDriveForm" autocomplete="off">
+            <label for="drUrl">رابط تطبيق الويب (Apps Script)</label>
+            <input class="sy-in" id="drUrl" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec">
+            <label for="drKey">المفتاح السري</label>
+            <input class="sy-in" id="drKey" type="password" autocomplete="off">
+            <label for="drAuto">بعد كل إضافة أو تعديل أو حذف</label>
+            <select class="sy-in" id="drAuto"><option value="1">إرسال تلقائي</option><option value="0">بدون إرسال</option></select>
+            <label for="drEvery">إرسال دوري</label>
+            <select class="sy-in" id="drEvery"><option value="0">بدون</option><option value="1">كل يوم</option><option value="7">كل أسبوع</option><option value="30">كل 30 يوماً</option></select>
+            <div class="sy-msg" id="drMsg" aria-live="polite"></div>
+            <div class="sy-actions">
+              <button type="submit" class="sy-save">تأكيد</button>
+              <button type="button" class="sy-cancel" id="drNow">إرسال نسخة الآن</button>
+            </div>
+          </form>
+        </div></div>
+      </div>
+    </div>
+
     <div class="st-section" style="--i:4">
       <div class="sy-group">
         <button class="sy-row" id="settingsResetBtn" type="button" aria-expanded="false">
@@ -1148,7 +1208,7 @@ async function renderAppSettings(){
         <div class="sy-fold" id="syResetFold"><div>
           <form class="sy-form" id="syResetForm" autocomplete="off">
             <label for="syResetPin">أدخل كلمة المرور</label>
-            <input class="sy-in" id="syResetPin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••">
+            <input class="sy-in" id="syResetPin" type="password" autocomplete="off" autocapitalize="none" placeholder="القن السري">
             <div class="sy-msg" id="syResetMsg" aria-live="polite">تبقى السيارات وإعداداتها.</div>
             <div class="sy-actions"><button type="submit" class="sy-cancel">إعادة الضبط</button></div>
           </form>
@@ -1160,7 +1220,7 @@ async function renderAppSettings(){
   mountSettingsBar();
   const fold2 = (btn,id)=>{ const b=document.getElementById(btn); b.onclick=()=>b.setAttribute('aria-expanded', String(document.getElementById(id).classList.toggle('open'))); };
   document.getElementById('settingsExtrasBtn').onclick=()=>goFromSettings('extras');
-  fold2('settingsXlsBtn','syXlsFold'); fold2('settingsResetBtn','syResetFold');
+  fold2('settingsXlsBtn','syXlsFold'); fold2('settingsResetBtn','syResetFold'); fold2('settingsDriveBtn','syDriveFold'); window.__drive.bindUi();
   fold2('settingsBgBtn','syBgFold');
   (function drawTheme(){
     const box=document.getElementById('syBgBody'), th=window.__theme, cur=th.get();
@@ -1185,7 +1245,7 @@ async function renderAppSettings(){
     e.preventDefault();
     const pin=document.getElementById('syResetPin'), out=document.getElementById('syResetMsg');
     if(pin.value.trim() !== readCreds().pin){ out.textContent='كلمة المرور غير صحيحة.'; return; }
-    if(!confirm('سيتم حذف جميع عمليات مصاريف السيارة نهائياً. هل تريد المتابعة؟')) return;
+    if(!await appDialog('سيتم حذف جميع عمليات مصاريف السيارة نهائياً. هل تريد المتابعة؟',{cancel:true})) return;
     let D=null; try{ D=JSON.parse(await storageGet(APP_CFG.dataKey,false)); }catch(err){}
     if(!D){ out.textContent='لا توجد بيانات محفوظة.'; return; }
     ['fuel','rep','pl','acc'].forEach(k=>D[k]=[]);
@@ -1212,7 +1272,7 @@ async function renderAppSettings(){
       if(!pkg || pkg.type!==APP_CFG.backupType || pkg.key!==APP_CFG.dataKey || !pkg.data || typeof pkg.data!=='object' || Array.isArray(pkg.data)) throw new Error('bad');
       if(!(APP_CFG.required||[]).every(k=>Array.isArray(pkg.data[k]))) throw new Error('bad');
       if(!(APP_CFG.optional||[]).every(k=>pkg.data[k]===undefined||Array.isArray(pkg.data[k]))) throw new Error('bad');
-      if(!confirm('سيتم استبدال بيانات '+APP_CFG.label+' الحالية بمحتوى هذا الملف. هل تريد المتابعة؟')) return;
+      if(!await appDialog('سيتم استبدال بيانات '+APP_CFG.label+' الحالية بمحتوى هذا الملف. هل تريد المتابعة؟',{cancel:true})) return;
       await storageSet(APP_CFG.dataKey, JSON.stringify(pkg.data), false);
       showToast('تم استيراد البيانات');
       history.back();
@@ -1232,33 +1292,106 @@ async function renderAppSettings(){
     document.getElementById('syDarkIc').innerHTML = on ? icMoon : icSun;
   };
 
-  /* إعدادات المستخدم: لوحة قابلة للطي لتغيير اسم المستخدم والقن السري */
-  const fold = document.getElementById('syUserFold');
-  const userBtn = document.getElementById('settingsUserBtn');
-  const form = document.getElementById('syUserForm');
-  const msg = document.getElementById('syUserMsg');
-  const setFold = open => { fold.classList.toggle('open', open); userBtn.setAttribute('aria-expanded', String(open)); if(!open){ msg.textContent=''; ['syPinCur','syPinNew','syPinNew2'].forEach(id=>document.getElementById(id).value=''); } };
-  userBtn.onclick = () => setFold(!fold.classList.contains('open'));
-  document.getElementById('syUserCancel').onclick = () => { document.getElementById('syUserName').value = readCreds().username; setFold(false); };
-  form.onsubmit = e => {
-    e.preventDefault();
-    const cur = readCreds();
-    const name = document.getElementById('syUserName').value.trim();
-    const pinCur = document.getElementById('syPinCur').value.trim();
-    const pinNew = document.getElementById('syPinNew').value.trim();
-    const pinNew2 = document.getElementById('syPinNew2').value.trim();
-    if(pinCur !== cur.pin){ msg.textContent = 'القن السري الحالي غير صحيح.'; return; }
-    if(!name){ msg.textContent = 'أدخل اسم المستخدم.'; return; }
-    if(pinNew){
-      if(pinNew.length < 4){ msg.textContent = 'القن السري الجديد يجب ألا يقل عن 4 خانات.'; return; }
-      if(pinNew !== pinNew2){ msg.textContent = 'تأكيد القن السري غير مطابق.'; return; }
-    }
-    try{ localStorage.setItem(K_CREDS, JSON.stringify({username:name, pin: pinNew || cur.pin})); }
-    catch(err){ msg.textContent = 'تعذر حفظ البيانات على هذا الجهاز.'; return; }
-    setFold(false);
-    showToast('تم تحديث إعدادات المستخدم');
+  /* تغيير إسم المستخدم والقن السري */
+  const val = id => document.getElementById(id).value.trim();
+  const bindFold = (btnId, foldId, formId, apply) => {
+    const btn=document.getElementById(btnId), box=document.getElementById(foldId), form=document.getElementById(formId), msg=form.querySelector('.sy-msg');
+    const set = open => { box.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); if(!open){ form.reset(); msg.textContent=''; } };
+    btn.onclick = () => set(!box.classList.contains('open'));
+    form.querySelector('.sy-cancel').onclick = () => set(false);
+    form.onsubmit = e => {
+      e.preventDefault();
+      const res = apply(readCreds());
+      if(res.error){ msg.textContent = res.error; return; }
+      try{ localStorage.setItem(K_CREDS, JSON.stringify(res.creds)); }
+      catch(err){ msg.textContent = 'تعذر حفظ البيانات على هذا الجهاز.'; return; }
+      set(false);
+      appDialog(res.done);
+    };
   };
+  bindFold('settingsUserBtn','syUserFold','syUserForm', cur => {
+    if(val('syUserPin') !== cur.pin) return {error:'القن السري الحالي غير صحيح.'};
+    if(!val('syUserName')) return {error:'أدخل إسم المستخدم الجديد.'};
+    return {creds:{username:val('syUserName'), pin:cur.pin}, done:'تم تغيير إسم المستخدم بنجاح.'};
+  });
+  bindFold('settingsPinBtn','syPinFold','syPinForm', cur => {
+    if(val('syPinCur') !== cur.pin) return {error:'القن السري الحالي غير صحيح.'};
+    if(!val('syPinNew')) return {error:'أدخل القن السري الجديد.'};
+    if(val('syPinNew') !== val('syPinNew2')) return {error:'تأكيد القن السري غير مطابق.'};
+    return {creds:{username:cur.username, pin:val('syPinNew')}, done:'تم تغيير القن السري بنجاح.'};
+  });
 }
+
+/* ---------------- النسخ إلى Google Drive ---------------- */
+window.__drive=(function(){
+  const K='car_drive_backup_v1';
+  const get=()=>{ try{ return Object.assign({url:'',key:'',auto:'1',every:'0',last:0,dirty:false,sigs:{},error:''},JSON.parse(localStorage.getItem(K)||'{}')); }catch(e){ return {url:'',key:'',auto:'1',every:'0',last:0,dirty:false,sigs:{},error:''}; } };
+  const set=p=>{ try{ localStorage.setItem(K,JSON.stringify(Object.assign(get(),p))); }catch(e){} status(); };
+  let timer=null, busy=null;
+  function status(){
+    const el=document.getElementById('drMsg'); if(!el) return;
+    const c=get(), when=c.last?new Date(c.last).toLocaleString('ar-MA'):'لم تُرسل أي نسخة بعد';
+    el.textContent=(busy?'جارٍ الإرسال…':c.error?c.error:c.dirty&&c.url?'توجد تغييرات لم تُرسل بعد.':'')+' آخر نسخة: '+when;
+  }
+  const b64=blob=>new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result.split(',')[1]); r.onerror=rej; r.readAsDataURL(blob); });
+  async function upload(force){
+    const c=get(); if(!c.url||!c.key) return false;
+    if(!window.__carXls) return false;
+    set({dirty:false,error:''});
+    try{
+      const all=await window.__carXls.files(), files=[], sigs=Object.assign({},c.sigs);
+      for(const f of all){
+        const x=await f.job;
+        if(!force && sigs[f.id]===f.sig) continue;
+        files.push({id:f.id,name:x.name,data:await b64(x.blob)}); sigs[f.id]=f.sig;
+      }
+      if(!files.length) return true;
+      const r=await fetch(c.url,{method:'POST',body:JSON.stringify({key:c.key,files})});
+      const j=await r.json();
+      if(!j.ok) throw new Error(j.error);
+      set({sigs,last:Date.now()});
+      return true;
+    }catch(e){
+      set({dirty:true,error:e&&e.message==='bad-key'?'المفتاح السري غير مطابق.':'تعذر الإرسال، ستُعاد المحاولة لاحقاً.'});
+      return false;
+    }
+  }
+  function send(force){
+    if(busy) return busy.then(()=>send(force));
+    busy=upload(force).finally(()=>{ busy=null; status(); });
+    status(); return busy;
+  }
+  function changed(){
+    set({dirty:true});
+    if(get().auto!=='1') return;
+    clearTimeout(timer); timer=setTimeout(()=>send(false),3000);
+  }
+  /* عند الفتح وعودة الاتصال وكل نصف ساعة: المتأخر ثم الدوري */
+  function check(){
+    const c=get(); if(!c.url||navigator.onLine===false) return;
+    if(+c.every && Date.now()-c.last>=c.every*864e5) send(true);
+    else if(c.dirty && c.auto==='1') send(false);
+  }
+  window.addEventListener('online',check);
+  window.addEventListener('load',()=>setTimeout(check,2500));
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) check(); });
+  setInterval(check,18e5);
+  function bindUi(){
+    const c=get(), q=id=>document.getElementById(id);
+    q('drUrl').value=c.url; q('drKey').value=c.key; q('drAuto').value=c.auto; q('drEvery').value=c.every;
+    const save=()=>{
+      const url=q('drUrl').value.trim(), key=q('drKey').value.trim();
+      if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(url)){ appDialog('الرابط غير صحيح: يجب أن يبدأ بـ https://script.google.com وينتهي بـ /exec'); return false; }
+      if(!key){ appDialog('أدخل المفتاح السري.'); return false; }
+      const old=get(), moved=old.url!==url;
+      set({url,key,auto:q('drAuto').value,every:q('drEvery').value,error:'',sigs:moved?{}:old.sigs}); return true;
+    };
+    q('syDriveForm').onsubmit=e=>{ e.preventDefault(); if(save()){ appDialog('تم حفظ إعدادات النسخ.'); check(); } };
+    q('drNow').onclick=async()=>{ if(!save()) return; const ok=await send(true); appDialog(ok?'تم إرسال النسخة إلى Google Drive بنجاح.':'تعذر إرسال النسخة. تحقق من الرابط والمفتاح والاتصال.'); };
+    status();
+  }
+  return {changed,send,bindUi};
+})();
 
 async function downloadAppHTML(){
   const copy = document.documentElement.cloneNode(true);
@@ -1274,7 +1407,6 @@ async function downloadAppHTML(){
 const CAR_CSS = `
 .sd{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45)}
 .sd-o{position:absolute;left:50%;bottom:calc(34px + env(safe-area-inset-bottom,0px));width:0;height:0}
-.sd svg.sd-l{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;stroke:#fff;stroke-width:2;opacity:.8}
 .sd button{position:absolute;width:68px;height:68px;margin:-34px;border-radius:50%;border:3px solid var(--c);background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 11px 'Tajawal';cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);animation:sdin .22s ease both}
 .sd button i{font-style:normal;font-size:21px;line-height:1.2}
 @keyframes sdin{from{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
@@ -1991,7 +2123,7 @@ async function renderCar(){
     }catch(e){}
     showToast('تعذر حفظ الملف على هذا الجهاز');
   }
-  async function exportXlsx(cid){
+  async function exportXlsx(cid,build){
     try{
       const JSZip=await loadJSZip(), z=new JSZip();
       const NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main', RN='http://schemas.openxmlformats.org/officeDocument/2006/relationships', PR='http://schemas.openxmlformats.org/package/2006/relationships';
@@ -2006,9 +2138,10 @@ async function renderCar(){
       try{ if(cid!=null) D.cur=cid; XL_SHEETS.forEach((s,i)=>z.file('xl/worksheets/sheet'+(i+1)+'.xml',xlSheetXml(xlRows(s[0]),s[0]))); name=xlFileName(); }
       finally{ D.cur=prev; }
       const blob=await z.generateAsync({type:'blob',mimeType:XL_MIME,compression:'DEFLATE'});
+      if(build) return {blob,name};
       $('bg').classList.remove('open');
       await saveXlsxBlob(blob,name);
-    }catch(e){ showToast('تعذر إنشاء ملف الإكسيل (يلزم اتصال بالإنترنت لأول استعمال)'); }
+    }catch(e){ if(build) throw e; showToast('تعذر إنشاء ملف الإكسيل (يلزم اتصال بالإنترنت لأول استعمال)'); }
   }
   async function readXlsx(file){
     const JSZip=await loadJSZip(), z=await JSZip.loadAsync(await file.arrayBuffer());
@@ -2090,7 +2223,22 @@ async function renderCar(){
     inp.onchange=()=>{ const f=inp.files&&inp.files[0]; inp.remove(); if(f) importXlsx(f); };
     document.body.appendChild(inp); inp.click();
   }
-  window.__carXls={save:exportXlsx,pick:pickXlsx,cars:()=>D.cars.map(c=>({id:c.id,type:c.type,plate:[c.num,c.let,c.reg].filter(Boolean).join(' ')}))};
+  window.__carXls={
+    /* ملف لكل سيارة مبني من البيانات المحفوظة، مع بصمة لمحتواه */
+    files:async()=>{
+      const data=JSON.parse(await storageGet(APP_CFG.dataKey,false)||'null'); if(!data||!data.cars) return [];
+      const out=[];
+      for(const c of data.cars){
+        await loadJSZip(); const live=D; let job, sig;
+        try{ D={...data,cur:c.id}; sig=xlFileName()+XL_SHEETS.map(x=>xlSheetXml(xlRows(x[0]),x[0])).join(''); job=exportXlsx(c.id,true); }
+        finally{ D=live; }
+        let h=0; for(let i=0;i<sig.length;i++) h=(h*31+sig.charCodeAt(i))|0;
+        /* تُبنى الأوراق أثناء استبدال البيانات، ثم يُضغط الملف بعد استرجاعها */
+        out.push({id:c.id,sig:h,job});
+      }
+      return out;
+    },
+    save:exportXlsx,pick:pickXlsx,cars:()=>D.cars.map(c=>({id:c.id,type:c.type,plate:[c.num,c.let,c.reg].filter(Boolean).join(' ')}))};
   function openPanel(html){ const sheet=$('sheet'); sheet.style.setProperty('--ac','#8B5CF6'); sheet.innerHTML=html; sheet.scrollTop=0; $('bg').classList.add('open'); return sheet; }
   const carRows=()=>D.cars.map(c=>'<button class="carrow'+(c.id===D.cur?' on':'')+'" data-car="'+c.id+'"><span>'+qa(c.type)+'</span><span class="plate">'+plate(c)+'</span></button>').join('');
   function openPicker(){
@@ -2156,13 +2304,13 @@ async function renderCar(){
     if($('sd')){ closeDial(); history.back(); } else openDial(st.view==='rec'&&st.tab!=='fuel'?st.tab:null);
   }
   function closeDial(){ const d=$('sd'); if(d) d.remove(); $('cAdd').classList.remove('open'); }
-  /* أربع دوائر متصلة بخيط بزر + في الواجهة الرئيسية (من اليمين إلى اليسار) */
+  /* أربع دوائر متساوية التباعد حول زر + في الواجهة الرئيسية (من اليمين إلى اليسار) */
   function openDial(skip){
-    const R=135, items=[['fuel','الوقود','⛽','#E8833A',30],['rep','الصيانة','🔧','#3B82C4',67],['per','الوثائق','📄','#8B5CF6',113],['note','المفكرة','📝','#F59E0B',150]].filter(o=>o[0]!==skip)
-      .map(([id,n,i,c],k,all)=>({id,n,i,c,a:all.length===3?[35,90,145][k]:[30,67,113,150][k]}))
+    const R=135, items=[['fuel','الوقود','⛽','#E8833A',30],['rep','الصيانة','🔧','#3B82C4',70],['per','الوثائق','📄','#8B5CF6',110],['note','المفكرة','📝','#F59E0B',150]].filter(o=>o[0]!==skip)
+      .map(([id,n,i,c],k,all)=>({id,n,i,c,a:all.length===3?[35,90,145][k]:[30,70,110,150][k]}))
       .map(({id,n,i,c,a})=>({id,n,i,c,x:Math.round(R*Math.cos(a*Math.PI/180)),y:-Math.round(R*Math.sin(a*Math.PI/180))}));
     const d=document.createElement('div'); d.id='sd'; d.className='sd';
-    d.innerHTML='<div class="sd-o"><svg class="sd-l" aria-hidden="true">'+items.map(o=>'<line x1="0" y1="0" x2="'+o.x+'" y2="'+o.y+'"/>').join('')+'</svg>'
+    d.innerHTML='<div class="sd-o">'
       +items.map(o=>'<button type="button" data-sd="'+o.id+'" style="left:'+o.x+'px;top:'+o.y+'px;--c:'+o.c+';--dx:'+(-o.x)+'px;--dy:'+(-o.y)+'px"><i>'+o.i+'</i>'+o.n+'</button>').join('')+'</div>';
     $('root').appendChild(d); $('cAdd').classList.add('open'); window.__navLayer();
     d.onclick=e=>{
@@ -2297,7 +2445,7 @@ async function renderFuelStats(sheet){
 }
 
 async function exitAppCompletely(options={}){
-  if(!options.confirmed && !confirm('هل تريد الخروج من التطبيق نهائياً؟')) return false;
+  if(!options.confirmed && !await appDialog('هل تريد الخروج من التطبيق نهائياً؟',{cancel:true})) return false;
   hasUnsavedChanges=false;
   try{
     if(navigator.app && typeof navigator.app.exitApp==='function'){ navigator.app.exitApp(); return true; }
@@ -2357,6 +2505,7 @@ document.addEventListener('click', function(e){
   }
 
   function unlock() {
+    if (abortBio) abortBio.abort();
     sessionStorage.setItem(K_UNLOCKED, '1');
     msgEl.textContent = '';
     gate.classList.add('hidden');
@@ -2366,6 +2515,7 @@ document.addEventListener('click', function(e){
     sessionStorage.removeItem(K_UNLOCKED);
     pinIn.value = '';
     gate.classList.remove('hidden');
+    setTimeout(autoBio, 0);
   }
 
   function bioSupported() {
@@ -2419,53 +2569,78 @@ document.addEventListener('click', function(e){
 
   window.lockSmartNotebook = lock;
 
-  window.configureSmartNotebookAuth = function () {
-    const cur = getCreds();
-    const verify = prompt('أدخل القن السري الحالي للمتابعة:');
-    if (verify === null) return;
-    if (verify.trim() !== cur.pin) {
-      alert('القن السري الحالي غير صحيح.');
-      return;
-    }
-    const newUser = prompt('أدخل اسم المستخدم الجديد:', cur.username);
-    if (!newUser || !newUser.trim()) return;
-    const newPin = prompt('أدخل القن السري الجديد:', cur.pin);
-    if (!newPin || !newPin.trim()) return;
-    localStorage.setItem(K_CREDS, JSON.stringify({ username: newUser.trim(), pin: newPin.trim() }));
-    alert('تم تحديث اسم المستخدم والقن السري بنجاح.');
-  };
-
   window.registerSmartNotebookBiometric = async function () {
     const cur = getCreds();
-    const verify = prompt('أدخل القن السري لتفعيل أو تحديث البصمة الذكية:');
+    const verify = await appDialog('أدخل القن السري لتفعيل أو تحديث البصمة الذكية:', { password: true, cancel: true });
     if (verify === null) return;
     if (verify.trim() !== cur.pin) {
-      alert('القن السري غير صحيح.');
+      appDialog('القن السري غير صحيح.');
       return;
     }
     if (!bioSupported()) {
-      alert('البصمة تتطلب فتح التطبيق عبر رابط https (أو localhost) وجهازاً يدعم البصمة. لا يمكن تفعيلها من ملف محلي.');
+      appDialog('البصمة تتطلب فتح التطبيق عبر رابط https (أو localhost) وجهازاً يدعم البصمة. لا يمكن تفعيلها من ملف محلي.');
       return;
     }
     try {
       const ok = await enrollBiometricCredential();
-      alert(ok ? 'تم ربط البصمة الذكية بهذا الجهاز بنجاح.' : 'تعذر ربط البصمة.');
+      appDialog(ok ? 'تم ربط البصمة الذكية بهذا الجهاز بنجاح.' : 'تعذر ربط البصمة.');
     } catch (e) {
-      alert(bioErrorText(e));
+      appDialog(bioErrorText(e));
     }
   };
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     const creds = getCreds();
-    if (userIn.value.trim() === creds.username && pinIn.value.trim() === creds.pin) {
+    if (pinIn.value.trim() === creds.pin) {
       unlock();
     } else {
-      msgEl.textContent = 'اسم المستخدم أو القن السري غير صحيح.';
+      msgEl.textContent = 'القن السري غير صحيح.';
     }
   });
 
   let bioNeedsRelink = false;
+  let abortBio = null;
+
+  let bioBusy = false;
+
+  // طلب البصمة تلقائياً عند ظهور شاشة الدخول؛ يبقى الزر مخفياً ولا يظهر إلا إذا تعذر ذلك
+  async function autoBio() {
+    const id = localStorage.getItem(K_BIO);
+    if (!bioSupported() || !id || id === 'local-pin-bio') { bioBtn.hidden = false; return; }
+    if (bioBusy || document.hidden || gate.classList.contains('hidden')) return;
+    bioBtn.hidden = true;
+    await verifyBio(id);
+    if (!gate.classList.contains('hidden')) bioBtn.hidden = false;
+  }
+
+  async function verifyBio(storedId) {
+    if (bioBusy) return;
+    bioBusy = true;
+    abortBio = new AbortController();
+    try {
+      const rawId = Uint8Array.from(atob(storedId), function (c) { return c.charCodeAt(0); });
+      const assertion = await navigator.credentials.get({
+        signal: abortBio.signal,
+        publicKey: {
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          allowCredentials: [{ id: rawId, type: 'public-key', transports: ['internal'] }],
+          userVerification: 'required',
+          timeout: 60000
+        }
+      });
+      if (assertion) unlock();
+    } catch (err) {
+      if (err && err.name !== 'AbortError') {
+        if (err.name !== 'NotAllowedError') bioNeedsRelink = true;
+        msgEl.textContent = bioErrorText(err);
+      }
+    } finally {
+      bioBusy = false;
+    }
+  }
+
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) autoBio(); });
 
   bioBtn.addEventListener('click', async function () {
     msgEl.textContent = '';
@@ -2481,17 +2656,7 @@ document.addEventListener('click', function(e){
 
     try {
       if (hasRealId && !bioNeedsRelink) {
-        // لا يوجد أي await أو prompt قبل هذا الاستدعاء حتى يبقى إذن المتصفح صالحاً
-        const rawId = Uint8Array.from(atob(storedId), function (c) { return c.charCodeAt(0); });
-        const assertion = await navigator.credentials.get({
-          publicKey: {
-            challenge: crypto.getRandomValues(new Uint8Array(32)),
-            allowCredentials: [{ id: rawId, type: 'public-key', transports: ['internal'] }],
-            userVerification: 'required',
-            timeout: 60000
-          }
-        });
-        if (assertion) { unlock(); return; }
+        await verifyBio(storedId);
         return;
       }
 
@@ -2511,12 +2676,7 @@ document.addEventListener('click', function(e){
         msgEl.textContent = 'تعذر ربط البصمة؛ يمكنك الدخول بالقن السري.';
       }
     } catch (err) {
-      if (hasRealId && !bioNeedsRelink) {
-        bioNeedsRelink = true;
-        msgEl.textContent = bioErrorText(err) + ' إذا استمر المشكل، اكتب القن السري ثم اضغط زر البصمة لإعادة الربط.';
-      } else {
-        msgEl.textContent = bioErrorText(err);
-      }
+      msgEl.textContent = bioErrorText(err);
     }
   });
 
@@ -2524,6 +2684,7 @@ document.addEventListener('click', function(e){
     gate.classList.add('hidden');
   } else {
     userIn.value = getCreds().username;
+    autoBio();
   }
 })();
 </script>
